@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+
+.montagu-slab-<uniquifier> {
+  font-family: "Montagu Slab", serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
