@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,26 @@
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap');
 </style>
+  <!-- Inter: fonte dos textos (Montagu Slab já é importada acima) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos dos componentes (sempre depois do output.css) -->
+  <link rel="stylesheet" href="css/componentes/cabecalho.css">
+  <link rel="stylesheet" href="css/componentes/rodape.css">
 </head>
-<body>
+<body class="flex min-h-screen flex-col">
+
+  <cabecalho-site></cabecalho-site>
+
+  <main class="flex-1 px-6 py-16">
   <h1 class="text-3xl font-bold underline">
     Hello world!
   </h1>
+  </main>
+
+  <rodape-site></rodape-site>
+
+  <script src="js/componentes/cabecalho.js"></script>
+  <script src="js/componentes/rodape.js"></script>
 </body>
 </html>

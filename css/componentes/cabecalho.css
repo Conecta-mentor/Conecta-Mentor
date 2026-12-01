@@ -1,0 +1,72 @@
+
+cabecalho-site {
+    display: contents;
+}
+
+.logo-texto {
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+}
+
+/* Sublinhado do link ativo do menu */
+.link-navegacao {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.25rem;
+    transition: color 0.2s ease;
+}
+
+.link-navegacao-ativo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--color-rosa-claro);
+}
+
+/* Seta do menu "Minha conta" gira quando o menu está aberto */
+[data-botao-conta][aria-expanded="true"] .seta-menu-conta {
+    transform: rotate(180deg);
+}
+
+/* Menu mobile com abertura animada */
+.menu-mobile {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition: grid-template-rows 0.3s ease;
+}
+
+/* O wrapper precisa de min-height: 0 para recolher totalmente (inclusive o padding da lista) */
+.menu-mobile-conteudo {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.menu-mobile:not(.menu-mobile-aberto) .menu-mobile-conteudo {
+    visibility: hidden;
+}
+
+.menu-mobile-aberto {
+    grid-template-rows: 1fr;
+}
+
+@media (min-width: 64rem) {
+    .menu-mobile {
+        display: none;
+    }
+}
+
+/* No menu mobile o sublinhado do link ativo fica sob o texto, sem deslocar */
+.menu-mobile .link-navegacao {
+    padding-block: 0.5rem;
+}
+
+.menu-mobile .link-navegacao-ativo::after {
+    bottom: 0.2rem;
+    right: auto;
+    width: 2rem;
+}

@@ -1,0 +1,74 @@
+/*
+   Arquivo de ENTRADA do Tailwind CSS.
+   Compilado pelo Tailwind CLI para: output.css (não edite o output.css).
+   Comando: npm run dev:css  (ou npm run build:css para a versão final)
+*/
+@import "tailwindcss";
+
+/*
+   O Tailwind v4 detecta automaticamente as classes usadas nos arquivos
+   HTML e JS do projeto. Os caminhos abaixo deixam isso explícito,
+   garantindo a leitura dos componentes JavaScript.
+*/
+@source "./*.html";
+@source "./js/**/*.js";
+
+/*
+   Cores e fontes do projeto (identidade visual Conecta Mentor).
+   Para adicionar uma nova cor, crie uma variável aqui:
+   --color-nome  =>  gera bg-nome, text-nome, border-nome, from-nome...
+   "static" mantém todas as variáveis disponíveis também no CSS personalizado
+   (ex.: var(--color-vinho-principal) em index.css e nos componentes).
+*/
+@theme static {
+    /* Paleta principal */
+    --color-azul-principal: #04344E;
+    --color-vinho-principal: #760F3D;
+
+    /* Paleta da identidade visual */
+    --color-azul-claro: #A0CFF4;
+    --color-azul-medio: #558BEF;
+    --color-azul-escuro: #0F2C76;
+    --color-vinho-escuro: #760F3D;
+    --color-rosa-medio: #EF59A0;
+    --color-rosa-claro: #F4A0C4;
+    --color-roxo-conexao: #8A4BE0; /* tom intermediário do degradê azul → rosa */
+
+    /* Neutros */
+    --color-fundo-alternativo: #F8F8F8;
+    --color-branco: #FFFFFF;
+    --color-texto-principal: #1F1F1F;
+    --color-texto-secundario: #6B6B6B;
+    --color-borda-suave: #E4E4E4;
+    --color-estrela: #F5B301;
+
+    /* Tipografia */
+    --font-titulo: "Montagu Slab", Georgia, serif;
+    --font-texto: "Inter", system-ui, sans-serif;
+}
+
+/* Fonte padrão do documento */
+@layer base {
+    body {
+        font-family: var(--font-texto);
+        color: var(--color-texto-principal);
+    }
+}
+
+/*
+   Utilitários personalizados da identidade visual.
+   Funcionam como classes do Tailwind e aceitam modificadores (hover:, md:...).
+*/
+
+/* Texto em degradê azul → vinho (títulos das seções) */
+@utility texto-degrade {
+    background-image: linear-gradient(90deg, var(--color-azul-principal), var(--color-vinho-principal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Fundo em degradê azul escuro → vinho (botões, cabeçalho e rodapé) */
+@utility fundo-degrade {
+    background-image: linear-gradient(90deg, var(--color-azul-escuro), var(--color-vinho-principal));
+}
