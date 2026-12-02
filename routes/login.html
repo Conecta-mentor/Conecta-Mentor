@@ -4,26 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="./output.css" rel="stylesheet" />
+
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
     </style>
   </head>
   <body>
 
-    <h1 class="tittle">Login</h1>
+    <main class=" w-100% grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
 
-    <div>
-    <button class="button">
-      <a href="x">Mentorado</a>
-    </button>
+      <section class="login-form-container w-50 flex-initial">
+        <h1 class="--font-titulo">Login</h1>
 
-    <button class="button">
-      <a href="x">Mentor</a>
-    </button>
+        <div>
+          <button class="button">
+            <a href="x">Mentorado</a>
+          </button>
 
-    </div>
+          <button class="button">
+            <a href="x">Mentor</a>
+          </button>
+        </div>
 
-<!-- formulario js -->
+        <!-- formulario js -->
+        <login-form></login-form>
+      </section>
 
+      <section class="login-image-container fundo-degrade  w-50 flex-initial">
+        <imgm class="w-full h-full bg-center" src="assets\imagens\Logo branca.png" alt="Imagem de login" />
+
+        <p class="">
+          O sucesso é a soma da preparação, oportunidade e ação. Planejamento e
+          execução caminham juntos para resultados concretos
+        </p>
+      </section>
+    </main>
+
+    <script src="js/components/login.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
+      integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
