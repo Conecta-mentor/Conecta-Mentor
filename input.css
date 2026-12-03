@@ -55,6 +55,13 @@
     }
 }
 
+/* suzane  */
+@layer base {
+    html {
+        font-size: clamp(14px, 2.1vh, 18px);
+    }
+}
+
 /*
    Utilitários personalizados da identidade visual.
    Funcionam como classes do Tailwind e aceitam modificadores (hover:, md:...).
