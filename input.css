@@ -55,11 +55,28 @@
     }
 }
 
-/* suzane  */
+/* Suzane  */
 @layer base {
     html {
         font-size: clamp(14px, 2.1vh, 18px);
     }
+}
+
+/* Suzane */
+@layer components {
+  .chip {
+    @apply block cursor-pointer rounded-full border border-azul-medio px-4 py-1.5 text-xs font-bold text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
+  }
+
+  /* quando o checkbox ao lado está marcado */
+  input:checked + .chip {
+    @apply fundo-degrade border-transparent text-white;
+  }
+
+  /* contorno para quem navega pelo teclado */
+  input:focus-visible + .chip {
+    @apply outline-2 outline-offset-2 outline-azul-escuro;
+  }
 }
 
 /*
