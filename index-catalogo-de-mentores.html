@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Mentor — Seu próximo passo começa com a conversa certa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css\componentes\catalogo-de-mentores.css">
+</head>
+<body>
+
+  <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
+
+  <!-- Cabeçalho principal com navegação e controles de conta -->
+  <header class="cabecalho-principal">
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+      <a href="#topo" class="marca-logo" aria-label="Página inicial do Conecta Mentor">
+        <img src="assets/logo-branca.png" alt="logo-branca">
+      </a>
+
+      <ul class="lista-links-navegacao">
+        <li><a href="#secao-mentores">Encontrar mentores</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#seja-mentor">Seja mentor</a></li>
+      </ul>
+
+      <div class="acoes-cabecalho">
+        <!-- Botão acessível para alternância entre tema claro e escuro -->
+        <label for="alternar-tema" class="botao-tema">
+          <span class="icone-sol" aria-hidden="true">☀️</span>
+          <span class="icone-lua" aria-hidden="true">🌙</span>
+          <span class="rotulo-tema">Tema</span>
+        </label>
+
+        <a href="#minhas-mentorias" class="botao-cabecalho-secundario">Minhas mentorias</a>
+        <a href="#minha-conta" class="botao-cabecalho-primario">Minha conta ▾</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal da página -->
+  <main id="topo" class="conteudo-principal">
+
+    <!-- Seção Hero com apresentação, galeria de destaque e barra de busca -->
+    <section class="secao-hero" aria-labelledby="titulo-hero">
+      <div class="grade-hero">
+        <article class="apresentacao-hero">
+          <p class="etiqueta-hero">CONEXÕES QUE IMPULSIONAM</p>
+          <h1 id="titulo-hero" class="titulo-hero">Seu próximo passo começa com a conversa certa.</h1>
+          <p class="subtitulo-hero">
+            Encontre mentores de diversas áreas, escolha o dia e a duração, e avance na sua carreira com orientação prática.
+          </p>
+        </article>
+
+        <!-- Vitrine visual dos mentores em destaque -->
+        <aside class="vitrine-mentores-hero" aria-label="Mentores em destaque">
+          <ul class="lista-retratos-hero">
+            <li class="item-retrato-hero">
+              <figure class="figura-retrato">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80" alt="Retrato da mentora Ana">
+                <figcaption class="legenda-retrato">
+                  <strong>Ana</strong>
+                  <span>Produto</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="item-retrato-hero destaque-central">
+              <figure class="figura-retrato">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=260&q=80" alt="Retrato do mentor Rafael">
+                <figcaption class="legenda-retrato">
+                  <strong>Rafael</strong>
+                  <span>Engenharia</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="item-retrato-hero">
+              <figure class="figura-retrato">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80" alt="Retrato da mentora Camila">
+                <figcaption class="legenda-retrato">
+                  <strong>Camila</strong>
+                  <span>Negócios</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <p class="selo-perspectivas">✦ Milhares de conexões. Novas perspectivas.</p>
+        </aside>
+      </div>
+
+      <!-- Formulário de busca por habilidades, área ou mentor -->
+      <form class="formulario-busca-hero" action="#secao-mentores" method="get" role="search">
+        <label for="campo-busca-mentor" class="texto-oculto-acessivel">Buscar por habilidade, área ou nome do mentor</label>
+        <input
+          type="search"
+          id="campo-busca-mentor"
+          name="busca"
+          class="campo-busca"
+          placeholder="Buscar por habilidade, área ou nome do mentor"
+        >
+        <button type="submit" class="botao-buscar">Buscar mentores</button>
+      </form>
+
+      <!-- Lista de categorias rápidas -->
+      <nav class="navegacao-categorias" aria-label="Filtrar por categoria">
+        <ul class="lista-categorias">
+          <li><a href="#secao-mentores" class="pilula-categoria ativa">Todas as áreas</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Tecnologia</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Design</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Negócios</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Marketing</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Carreira</a></li>
+          <li><a href="#secao-mentores" class="pilula-categoria">Finanças</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Faixa promocional do plano Plus -->
+    <aside class="faixa-promocional" aria-label="Destaque do plano Plus">
+      <p class="texto-faixa-promocional">
+        <strong>Uma conversa pode mudar sua semana.</strong>
+        <span>Assine o Plus e tenha 1 mentoria gratuita de 30 min toda semana. Mesmo sem assinar, você pode agendar sessões avulsas a qualquer momento.</span>
+      </p>
+      <a href="#planos" class="botao-faixa-promocional">Conhecer o Plus</a>
+    </aside>
+
+    <!-- Área principal de catálogo com barra lateral de filtros e grade de mentores -->
+    <section id="secao-mentores" class="secao-catalogo" aria-labelledby="titulo-catalogo">
+
+      <!-- Barra lateral de filtros -->
+      <aside class="barra-filtros" aria-label="Filtros de busca">
+        <header class="cabecalho-filtros">
+          <h2 class="titulo-filtros">Filtros</h2>
+        </header>
+
+        <form class="formulario-filtros" action="#secao-mentores" method="get">
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">Disponibilidade</legend>
+            <label class="opcao-filtro"><input type="checkbox" name="disp" value="hoje" checked> Hoje</label>
+            <label class="opcao-filtro"><input type="checkbox" name="disp" value="semana"> Esta semana</label>
+          </fieldset>
+
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">Quando quer sua mentoria?</legend>
+            <label class="rotulo-data" for="data-mentoria">Selecione uma data</label>
+            <input type="date" id="data-mentoria" name="data" class="campo-data">
+            <ul class="lista-periodos">
+              <li><button type="button" class="botao-periodo">Manhã</button></li>
+              <li><button type="button" class="botao-periodo ativo">Tarde</button></li>
+              <li><button type="button" class="botao-periodo">Noite</button></li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">Duração da sessão</legend>
+            <ul class="lista-duracoes">
+              <li><button type="button" class="botao-duracao ativo">30 min</button></li>
+              <li><button type="button" class="botao-duracao">45 min</button></li>
+              <li><button type="button" class="botao-duracao">60 min</button></li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">Investimento por sessão</legend>
+            <label class="opcao-filtro"><input type="checkbox" name="preco" value="gratis"> Grátis no Plus</label>
+            <label class="opcao-filtro"><input type="checkbox" name="preco" value="ate-80"> Até R$ 80</label>
+            <label class="opcao-filtro"><input type="checkbox" name="preco" value="80-120"> R$ 80 a R$ 120</label>
+            <label class="opcao-filtro"><input type="checkbox" name="preco" value="acima-120"> Acima de R$ 120</label>
+          </fieldset>
+
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">O que você quer desenvolver?</legend>
+            <label class="opcao-filtro"><input type="checkbox" name="objetivo" value="transicao"> Transição de carreira</label>
+            <label class="opcao-filtro"><input type="checkbox" name="objetivo" value="lideranca"> Liderança e gestão</label>
+            <label class="opcao-filtro"><input type="checkbox" name="objetivo" value="portfolio"> Revisão de portfólio</label>
+            <label class="opcao-filtro"><input type="checkbox" name="objetivo" value="entrevista"> Preparação para entrevista</label>
+          </fieldset>
+
+          <fieldset class="grupo-filtro">
+            <legend class="legenda-filtro">Mentoria do seu jeito</legend>
+            <label class="opcao-filtro"><input type="checkbox" name="perfil" value="mulheres"> Mentoras mulheres</label>
+            <label class="opcao-filtro"><input type="checkbox" name="perfil" value="negros"> Pessoas negras</label>
+            <label class="opcao-filtro"><input type="checkbox" name="perfil" value="lgbtqia"> Comunidade LGBTQIA+</label>
+          </fieldset>
+
+          <button type="reset" class="botao-limpar-filtros">Limpar filtros</button>
+        </form>
+      </aside>
+
+      <!-- Lista de resultados e cartões de mentores -->
+      <section class="area-resultados" aria-label="Resultados de mentores">
+        <header class="cabecalho-resultados">
+          <hgroup class="grupo-titulo-resultados">
+            <h2 id="titulo-catalogo" class="titulo-catalogo">Encontre seu mentor</h2>
+            <p class="contagem-resultados">128 mentores disponíveis para você</p>
+          </hgroup>
+
+          <label class="ordenacao-resultados">
+            <span class="texto-oculto-acessivel">Ordenar por</span>
+            <select name="ordenar" class="seletor-ordenacao">
+              <option value="relevancia">Ordenar: Relevância</option>
+              <option value="avaliacao">Melhor avaliação</option>
+              <option value="menor-preco">Menor investimento</option>
+              <option value="disponibilidade">Mais próximos</option>
+            </select>
+          </label>
+        </header>
+
+        <!-- Grade de 8 cartões de mentores -->
+        <ul class="grade-mentores">
+
+          <!-- Mentor 1: Ana Costa -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=80" alt="Foto de Ana Costa">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Ana Costa</h3>
+                  <p class="cargo-mentor">Product Manager Sênior</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Ana Costa">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-produto">Produto</span>
+                <span class="nota-mentor">★ 4.9 <small>(42 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Ajudo profissionais de produto a estruturarem roadmaps claros e avançarem para posições sênior.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Hoje, 15:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 80</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-ana" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 2: Rafael Lima -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80" alt="Foto de Rafael Lima">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Rafael Lima</h3>
+                  <p class="cargo-mentor">Tech Lead &amp; Arquitetura</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Rafael Lima">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-tecnologia">Tecnologia</span>
+                <span class="nota-mentor">★ 5.0 <small>(68 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Especialista em arquitetura distribuída, preparação para entrevistas técnicas e evolução de carreira dev.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Hoje, 16:30</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 100</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-rafael" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 3: Camila Martins -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=80" alt="Foto de Camila Martins">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Camila Martins</h3>
+                  <p class="cargo-mentor">Estratégia de Negócios</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Camila Martins">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-negocios">Negócios</span>
+                <span class="nota-mentor">★ 4.9 <small>(31 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Foco em validação de modelos de negócio, métricas de crescimento e estruturação de operações B2B.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Amanhã, 10:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 120</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-camila" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 4: Pedro Oliveira -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80" alt="Foto de Pedro Oliveira">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Pedro Oliveira</h3>
+                  <p class="cargo-mentor">Growth &amp; Aquisição</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Pedro Oliveira">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-marketing">Marketing</span>
+                <span class="nota-mentor">★ 4.8 <small>(54 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Construção de funis de aquisição, posicionamento de marca e otimização de conversão em produtos digitais.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Amanhã, 14:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 90</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-pedro" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 5: Juliana Santos -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Foto de Juliana Santos">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Juliana Santos</h3>
+                  <p class="cargo-mentor">People &amp; Liderança</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Juliana Santos">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-carreira">Carreira</span>
+                <span class="nota-mentor">★ 5.0 <small>(79 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Planejamento de transição profissional, posicionamento no LinkedIn e preparação para primeira liderança.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Hoje, 18:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 85</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-juliana" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 6: Bruno Carvalho -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" alt="Foto de Bruno Carvalho">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Bruno Carvalho</h3>
+                  <p class="cargo-mentor">Planejamento Financeiro</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Bruno Carvalho">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-financas">Finanças</span>
+                <span class="nota-mentor">★ 4.9 <small>(46 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Organização financeira para profissionais autônomos, precificação de serviços e controle de fluxo.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Quinta, 11:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 100</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-bruno" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 7: Larissa Almeida -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="Foto de Larissa Almeida">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Larissa Almeida</h3>
+                  <p class="cargo-mentor">Product Designer Sênior</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Larissa Almeida">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-design">Design</span>
+                <span class="nota-mentor">★ 4.9 <small>(61 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Revisão de estudos de caso, Design Systems escaláveis e desenvolvimento de pensamento crítico em UX/UI.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Hoje, 17:00</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 110</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-larissa" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+
+          <!-- Mentor 8: Marcos Silva -->
+          <li>
+            <article class="cartao-mentor">
+              <header class="topo-cartao-mentor">
+                <figure class="avatar-mentor">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="Foto de Marcos Silva">
+                </figure>
+                <hgroup class="identificacao-mentor">
+                  <h3 class="nome-mentor">Marcos Silva</h3>
+                  <p class="cargo-mentor">Diretor de Engenharia</p>
+                </hgroup>
+                <button type="button" class="botao-favoritar" aria-label="Favoritar Marcos Silva">♡</button>
+              </header>
+
+              <p class="linha-selo-avaliacao">
+                <span class="etiqueta-area area-tecnologia">Tecnologia</span>
+                <span class="nota-mentor">★ 5.0 <small>(92 sessões)</small></span>
+              </p>
+
+              <p class="bio-mentor">Apoio a Tech Leads e Engineering Managers na gestão de times de alta performance e cultura técnica.</p>
+
+              <p class="faixa-horario">
+                <span class="indicador-disponivel">● Disponível</span>
+                <time class="proximo-horario">Sexta, 09:30</time>
+              </p>
+
+              <footer class="rodape-cartao-mentor">
+                <p class="preco-mentor"><strong>R$ 130</strong> <span>/ 30 min</span></p>
+                <a href="#perfil-marcos" class="botao-ver-perfil">Ver perfil →</a>
+              </footer>
+            </article>
+          </li>
+        </ul>
+
+        <!-- Rodapé da listagem com paginação -->
+        <nav class="paginacao-resultados" aria-label="Paginação de mentores">
+          <p class="resumo-pagina">Exibindo 1–8 de 128 mentores</p>
+          <ul class="lista-paginas">
+            <li><button type="button" class="botao-pagina desabilitado" disabled>Anterior</button></li>
+            <li><a href="#secao-mentores" class="numero-pagina ativo" aria-current="page">1</a></li>
+            <li><a href="#secao-mentores" class="numero-pagina">2</a></li>
+            <li><a href="#secao-mentores" class="numero-pagina">3</a></li>
+            <li><a href="#secao-mentores" class="botao-pagina">Próxima</a></li>
+          </ul>
+        </nav>
+      </section>
+    </section>
+
+    <!-- Seção de etapas: Como funciona -->
+    <section id="como-funciona" class="secao-como-funciona" aria-labelledby="titulo-como-funciona">
+      <header class="cabecalho-como-funciona">
+        <h2 id="titulo-como-funciona" class="titulo-como-funciona">Do objetivo à próxima conquista.</h2>
+        <p class="subtitulo-como-funciona">Uma jornada simples, no seu ritmo.</p>
+      </header>
+
+      <ol class="lista-passos">
+        <li class="item-passo">
+          <span class="numero-passo">01</span>
+          <h3 class="titulo-passo">Encontre sua conexão</h3>
+          <p class="descricao-passo">Filtre por especialidade, objetivo de carreira ou disponibilidade e compare perfis verificados.</p>
+        </li>
+        <li class="item-passo">
+          <span class="numero-passo">02</span>
+          <h3 class="titulo-passo">Escolha dia e duração</h3>
+          <p class="descricao-passo">Agende sessões de 30, 45 ou 60 minutos diretamente na agenda do mentor, sem burocracia.</p>
+        </li>
+        <li class="item-passo">
+          <span class="numero-passo">03</span>
+          <h3 class="titulo-passo">Converse e avance</h3>
+          <p class="descricao-passo">Receba feedback direto, tire dúvidas práticas e saia com um plano claro para os próximos passos.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Seção de planos e assinatura -->
+    <section id="planos" class="secao-planos" aria-labelledby="titulo-planos">
+      <article class="introducao-planos">
+        <p class="etiqueta-planos">MENTORIA DO SEU JEITO</p>
+        <h2 id="titulo-planos" class="titulo-planos">Uma boa conversa. Toda semana.</h2>
+        <p class="descricao-planos">
+          Comece gratuitamente pagando apenas pelas sessões avulsas que agendar, ou assine o Plus para manter constância semanal com economia.
+        </p>
+      </article>
+
+      <!-- Cartão Plano Essencial -->
+      <article class="cartao-plano plano-essencial">
+        <header class="cabecalho-plano">
+          <p class="nome-plano">Essencial</p>
+          <p class="preco-plano">Grátis</p>
+          <p class="resumo-plano">Pague apenas pelas sessões avulsas</p>
+        </header>
+
+        <ul class="beneficios-plano">
+          <li>✓ Acesso completo ao catálogo de mentores</li>
+          <li>✓ Agendamento flexível de 30, 45 ou 60 min</li>
+          <li>✓ Histórico de sessões e anotações</li>
+        </ul>
+
+        <footer class="rodape-plano">
+          <a href="#secao-mentores" class="botao-plano-essencial">Usar plano atual</a>
+        </footer>
+      </article>
+
+      <!-- Cartão Plano Plus em destaque -->
+      <article class="cartao-plano plano-plus">
+        <header class="cabecalho-plano">
+          <p class="topo-nome-plus">
+            <span class="nome-plano">Plus</span>
+            <span class="selo-recomendado">Mais escolhido</span>
+          </p>
+          <p class="preco-plano">R$ 59 <small>/ mês</small></p>
+          <p class="resumo-plano">1 mentoria de 30 min por semana</p>
+        </header>
+
+        <ul class="beneficios-plano">
+          <li>✓ 4 mentorias de 30 min inclusas todo mês</li>
+          <li>✓ Acesso a mentores de todas as áreas</li>
+          <li>✓ Remarcação gratuita com até 6h de antecedência</li>
+        </ul>
+
+        <footer class="rodape-plano">
+          <a href="#planos" class="botao-plano-plus">Conhecer o Plus</a>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Rodapé institucional -->
+  <footer class="rodape-principal">
+    <section class="conteudo-rodape" aria-label="Informações institucionais">
+      <a href="#topo" class="marca-logo" aria-label="Voltar ao topo do Conecta Mentor">
+        <img src="assets/logo-branca.png" alt="">
+      </a>
+
+      <ul class="links-rodape">
+        <li><a href="#termos">Termos de uso</a></li>
+        <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#ajuda">Central de ajuda</a></li>
+      </ul>
+
+      <p class="direitos-autorais">© 2026 Conecta Mentor. Todos os direitos reservados.</p>
+    </section>
+  </footer>
+</body>
+</html>
