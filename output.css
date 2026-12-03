@@ -1554,7 +1554,7 @@
     color: var(--color-texto-principal);
   }
   html {
-    font-size: clamp(14px, 2.1vh, 18px);
+    font-size: clamp(13px, 2.1vh, 18px);
   }
 }
 @layer components {
