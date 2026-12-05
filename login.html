@@ -22,10 +22,10 @@
   <main class=" w-100% p-auto grid h-dvh grid-rows-2 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
     
     <!-- Painel do Formulário -->
-    <section class=" hidden md:flex flex-col items-center overflow-hidden flex flex-col justify-center items-center p-10 sm:p-12 bg-white" aria-labelledby="login-title">
+    <section class=" hidden md:flex flex-col items-center overflow-hidden flex flex-col justify-center items-center p-20 sm:p-10 bg-white" aria-labelledby="login-title">
       <div class="w-full max-w-md space-y-25">
         
-        <h1 id="login-title" class="--texto-titulo text-2xl font-semibold justify-items-center">Login</h1>
+        <h1 id="login-title" class="--texto-titulo text-2xl font-semibold justify-items-center inset-x-0 top-0">Login</h1>
 
         <!-- Seletor de Perfil (Role Switcher) -->
         <div class="grid grid-cols-2 gap-12 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
@@ -48,7 +48,7 @@
         </div>
 
         <!-- Formulário -->
-        <form id="login-form" class="space-y-6" novalidate>
+        <form id="login-form" class="space-y-12" novalidate>
           
           <!-- Campo E-mail -->
           <label class="block">
@@ -161,15 +161,14 @@
     </section>
 
     <!-- Painel Lateral da Marca -->
-    <aside class="fundo-degrade w-full flex-col items-center" aria-label="Conecta Mentor">
-      <img
-        src="assets\imagens\Logo branca.png"
+    <aside class=" w-full fundo-degrade flex-col aria-label="Conecta Mentor">
+      <img src="assets\imagens\Logo branca.png"
         alt="Conecta Mentor — conectando experiência e futuro"
-        width="668"
+        width="630"
         height="373"
-        class="max-w-md w-full h-auto"
+        class="max-w-md mb-16 w-70"
       />
-      <blockquote class="max-w-lg text-lg --font-texto text-white italic leading-relaxed">
+      <blockquote class="max-w-lg item-center text-lg  --font-texto text-white italic text-center px-10 sm:px-20 md:px-10 lg:px-20">
         "O sucesso é a soma da preparação, oportunidade e ação. Planejamento e execução caminham juntos para resultados concretos"
       </blockquote>
     </aside>
