@@ -25,15 +25,15 @@
     <section class=" hidden md:flex flex-col items-center overflow-hidden flex flex-col justify-center items-center p-10 sm:p-12 bg-white" aria-labelledby="login-title">
       <div class="w-full max-w-md space-y-25">
         
-        <h1 id="login-title" class="--texto-titulo item-center justify-center">Login</h1>
+        <h1 id="login-title" class="--texto-titulo text-2xl font-semibold justify-items-center">Login</h1>
 
         <!-- Seletor de Perfil (Role Switcher) -->
-        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
+        <div class="grid grid-cols-2 gap-12 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
           <button
             id="btn-role-mentorado"
             type="button"
             aria-pressed="true"
-            class="py-2.5 text-sm font-semibold rounded-lg transition-all border fundo-degrade text-white shadow-sm"
+            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border fundo-degrade text-white shadow-sm"
           >
             Mentorado
           </button>
@@ -41,7 +41,7 @@
             id="btn-role-mentor"
             type="button"
             aria-pressed="false"
-            class="py-2.5 text-sm font-semibold rounded-lg transition-all border text-slate-600 hover:text-slate-900"
+            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border text-slate-600 hover:text-slate-900"
           >
             Mentor
           </button>
@@ -58,7 +58,7 @@
               type="email"
               placeholder="E-mail"
               autocomplete="email"
-              class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
             />
           </label>
 
@@ -71,7 +71,7 @@
                 type="password"
                 placeholder="Senha"
                 autocomplete="current-password"
-                class="w-full px-4 py-3 pr-14 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                class="w-full px-4 py-3 pr-14 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
               />
               <button
                 id="btn-toggle-password"
@@ -80,15 +80,6 @@
                 aria-pressed="false"
                 class="absolute right-3 p-1 opacity-60 hover:opacity-100 transition-opacity focus:outline-none"
               >
-                <!-- botão olho
-                <img
-                  src="assets\visibility_off_24dp_9F2CDC_FILL0_wght400_GRAD0_opsz24.svg"
-                  alt=""
-                  width="28"
-                  height="25"
-                  class="w-15 h-auto"
-                />
-              </button>-->
             </label> 
 
           </div>
@@ -98,7 +89,7 @@
             <button
               id="btn-submit"
               type="submit"
-              class="flex-1 py-3 px-4 fundo-degrade hover:bg-blue-700 text-white font-semibold rounded-lg transition shadow-sm cursor-pointer"
+              class="flex-1 py-3 px-4 fundo-degrade hover:bg-blue-700 text-white font-semibold rounded-2xl transition shadow-sm cursor-pointer"
               onclick="window.location.href='index.html'"
             >
               Entrar
@@ -119,7 +110,7 @@
             <button
               id="btn-submit"
               type="button"
-              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 font-semibold rounded-lg transition shadow-sm cursor-pointer"
+              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 font-semibold rounded-2xl transition shadow-sm cursor-pointer"
               onclick="window.location.href='cadastro.html'"
             >
               Criar uma conta
