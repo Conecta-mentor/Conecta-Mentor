@@ -10,32 +10,58 @@
     </style>
   </head>
   <body>
+    <main
+      class="w-100% p-auto grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] flex-auto"
+    >
+      <section class="m-auto w-65% flex-1 items-center">
+        <h2 class="m-10 p-8 --font-titulo text-center --text-base text-lg">Login</h2>
 
-    <main class=" w-100% grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
+        <container class="flex justify-items-start min-h-screen bg-white gap-12">
+          <div class="m-8 p-15 w-40 h-8 flex justify-between gap-14 mb-4">
+            <button
+              class="flex items-center justify-center fundo-degrade text-white rounded-xl shadow-md"
+            >
+              <a href="">Mentorado</a>
+            </button>
+          </div>
 
-      <section class="login-form-container w-50 flex-initial">
-        <h1 class="--font-titulo">Login</h1>
-
-        <div>
-          <button class="button fundo-degrade">
-            <a href="x">Mentorado</a>
-          </button>
-
-          <button class="button fundo-degrade">
-            <a class="text-white no-underline" href="x">Mentor</a>
-          </button>
-        </div>
+          <div class="m-8 p-15 w-40 h-8 flex justify-between gap-14 mb-4">
+            <button
+              class="flex items-center justify-center fundo-degrade text-white rounded-xl shadow-md"
+            >
+              Mentor
+              <!-- <a class="text-white no-underline" href="x">Mentor</a>-->
+            </button>
+          </div>
+        </container>
 
         <!-- formulario js -->
-        <login-form></login-form>
+         <div id="formulario-login" class="flex flex-col justify-center overflow-y-auto px-6 py-4">
+          <form
+            class="my-auto flex w-full max-w-md flex-col gap-[2.2vh] font-titulo"
+          >
+            <div>
+        <formularioLogin></formularioLogin>
+        </div>
       </section>
 
-      <section class="login-image-container fundo-degrade  w-50 flex-initial">
-        <imgm class="w-full h-full bg-center" src="./assets/imagens/Logo branca.png" alt="Imagem de login" />
-        <p class="--font-texto">
-          O sucesso é a soma da preparação, oportunidade e ação. Planejamento e
-          execução caminham juntos para resultados concretos
-        </p>
+      <section class="fundo-degrade w-full flex-col items-center">
+
+        <div class="hidden md:flex flex-col items-center overflow-hidden px-10 pt-[5vh] text-white font-titulo fundo-degrade">
+
+          <img
+            class="mb-16 w-70"
+            src="./assets/imagens/Logo branca.png"
+            alt="Imagem logo Conecta Mentor"
+          />
+
+          <p class="m-30 p-20 s-40 flex --font-texto text-white text-justify text-xl bottom-0">
+            O sucesso é a soma da preparação, oportunidade e ação. Planejamento
+            e execução caminham juntos para resultados concretos
+          </p>
+
+        </div>
+
       </section>
     </main>
 
@@ -47,3 +73,6 @@
     ></script>
   </body>
 </html>
+
+
+

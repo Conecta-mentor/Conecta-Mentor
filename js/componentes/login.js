@@ -1,4 +1,4 @@
-function formularioLogin() {
+export function formularioLogin() {
     //formulario
     const form = document.createElement("form");
     
@@ -14,12 +14,18 @@ function formularioLogin() {
     buttonSubmit.type = "submit";
 
     //validaçao
-    if (!inputEmail.value || !inputPassword.value) {
-        buttonSubmit.disabled = true;
-    } else {
-        buttonSubmit.disabled = false;
-    }
+    const validarFormulario = () => {
+        buttonSubmit.disabled = !inputEmail.value || !inputPassword.value;
+    };
 
-    form.addEventListener('submit', (e) => { e.preventDefault();
-console.log('Login realizado com sucesso!'); }); 
-};
+    inputEmail.addEventListener("input", validarFormulario);
+    inputPassword.addEventListener("input", validarFormulario);
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+    });
+
+    form.append(inputEmail, inputPassword, buttonSubmit);
+
+    return form;
+}
