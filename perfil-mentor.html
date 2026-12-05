@@ -8,9 +8,11 @@
     <title>Perfil Mentor | Conecta Mentor</title>
 
     <link href="./output.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome (remova esta linha se o projeto já importa o Font Awesome em outro lugar) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -21,7 +23,23 @@
 
 <body class="flex min-h-screen flex-col bg-white font-texto text-texto-principal">
 
-    <cabecalho-site></cabecalho-site>
+    <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
+    <header class="cabecalho-principal">
+      <nav class="barra-navegacao" aria-label="Navegação principal">
+        <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+        <ul class="lista-links-navegacao">
+          <li><a href="catalogo-de-mentores.html">Encontrar mentores</a></li>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="index.html#planos">Planos</a></li>
+          <li><a href="index.html#seja-mentor">Seja mentor</a></li>
+        </ul>
+        <div class="acoes-cabecalho">
+          <label for="alternar-tema" class="botao-tema"><i class="fa-solid fa-sun icone-sol" aria-hidden="true"></i><i class="fa-solid fa-moon icone-lua" aria-hidden="true"></i><span class="rotulo-tema">Tema</span></label>
+          <a href="#minhas-mentorias" class="botao-cabecalho-secundario">Minhas mentorias</a>
+          <a href="#minha-conta" class="botao-cabecalho-primario">Minha conta ▾</a>
+        </div>
+      </nav>
+    </header>
 
     <main class="flex-1 overflow-x-hidden">
         <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -256,10 +274,13 @@
         </div>
     </main>
 
-    <rodape-site></rodape-site>
-
-    <script src="js/componentes/cabecalho.js"></script>
-    <script src="js/componentes/rodape.js"></script>
+    <footer class="rodape-principal">
+      <section class="conteudo-rodape" aria-label="Informações institucionais">
+        <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+        <ul class="links-rodape"><li><a href="#termos">Termos de uso</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#ajuda">Central de ajuda</a></li></ul>
+        <p class="direitos-autorais">© 2026 Conecta Mentor. Todos os direitos reservados.</p>
+      </section>
+    </footer>
 
     <script>
         // Filtros de avaliações
