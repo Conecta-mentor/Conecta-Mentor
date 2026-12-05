@@ -1,78 +1,171 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="./output.css" rel="stylesheet" />
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Mentor - Login</title>
+  <!-- Importação do Tailwind CSS via CDN -->
+    <link href="./output.css" rel="stylesheet"/>
 
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
     </style>
-  </head>
-  <body>
-    <main
-      class="w-100% p-auto grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] flex-auto"
-    >
-      <section class="m-auto w-65% flex-1 items-center">
-        <h2 class="m-10 p-8 --font-titulo text-center --text-base text-lg">Login</h2>
 
-        <container class="flex justify-items-start min-h-screen bg-white gap-12">
-          <div class="m-8 p-15 w-40 h-8 flex justify-between gap-14 mb-4">
-            <button
-              class="flex items-center justify-center fundo-degrade text-white rounded-xl shadow-md"
-            >
-              <a href="">Mentorado</a>
-            </button>
-          </div>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-          <div class="m-8 p-15 w-40 h-8 flex justify-between gap-14 mb-4">
-            <button
-              class="flex items-center justify-center fundo-degrade text-white rounded-xl shadow-md"
-            >
-              Mentor
-              <!-- <a class="text-white no-underline" href="x">Mentor</a>-->
-            </button>
-          </div>
-        </container>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
 
-        <!-- formulario js -->
-         <div id="formulario-login" class="flex flex-col justify-center overflow-y-auto px-6 py-4">
-          <form
-            class="my-auto flex w-full max-w-md flex-col gap-[2.2vh] font-titulo"
+  <main class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+    
+    <!-- Painel do Formulário -->
+    <section class="flex flex-col justify-center items-center p-6 sm:p-12 bg-white" aria-labelledby="login-title">
+      <div class="w-full max-w-md space-y-6">
+        
+        <h1 id="login-title" class="--texto-titulo">Entrar na Conecta Mentor</h1>
+
+        <!-- Seletor de Perfil (Role Switcher) -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
+          <button
+            id="btn-role-mentorado"
+            type="button"
+            aria-pressed="true"
+            class="py-2.5 text-sm font-semibold rounded-lg transition-all fundo-degrade text-white shadow-sm"
           >
-            <div>
-        <formularioLogin></formularioLogin>
-        </div>
-      </section>
-
-      <section class="fundo-degrade w-full flex-col items-center">
-
-        <div class="hidden md:flex flex-col items-center overflow-hidden px-10 pt-[5vh] text-white font-titulo fundo-degrade">
-
-          <img
-            class="mb-16 w-70"
-            src="./assets/imagens/Logo branca.png"
-            alt="Imagem logo Conecta Mentor"
-          />
-
-          <p class="m-30 p-20 s-40 flex --font-texto text-white text-justify text-xl bottom-0">
-            O sucesso é a soma da preparação, oportunidade e ação. Planejamento
-            e execução caminham juntos para resultados concretos
-          </p>
-
+            Mentorado
+          </button>
+          <button
+            id="btn-role-mentor"
+            type="button"
+            aria-pressed="false"
+            class="py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+          >
+            Mentor
+          </button>
         </div>
 
-      </section>
-    </main>
+        <!-- Formulário -->
+        <form id="login-form" class="space-y-4" novalidate>
+          
+          <!-- Campo E-mail -->
+          <label class="block">
+            <span class="sr-only">E-mail</span>
+            <input
+              id="input-email"
+              type="email"
+              placeholder="E-mail"
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+            />
+          </label>
 
-    <script src="js\componentes\login.js"></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-      integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg=="
-      crossorigin="anonymous"
-    ></script>
-  </body>
+          <!-- Campo Senha + Esqueci a senha -->
+          <div class="space-y-2">
+            <label class="relative flex items-center">
+              <span class="sr-only">Senha</span>
+              <input
+                id="input-password"
+                type="password"
+                placeholder="Senha"
+                autocomplete="current-password"
+                class="w-full px-4 py-3 pr-14 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+              />
+              <button
+                id="btn-toggle-password"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+                class="absolute right-3 p-1 opacity-60 hover:opacity-100 transition-opacity focus:outline-none"
+              >
+                <!-- Ajuste o caminho src conforme sua pasta de assets -->
+                <img
+                  src="assets\visibility_off_24dp_9F2CDC_FILL0_wght400_GRAD0_opsz24.svg"
+                  alt=""
+                  width="28"
+                  height="25"
+                  class="w-7 h-auto"
+                />
+              </button>
+            </label>
+
+            <div class="flex justify-end">
+              <button
+                id="btn-forgot-password"
+                type="button"
+                class="text-sm font-medium text-blue-600 hover:underline focus:outline-none"
+              >
+                Esqueceu sua senha?
+              </button>
+            </div>
+          </div>
+
+          <!-- Ações Principais -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              id="btn-submit"
+              type="submit"
+              class="flex-1 py-3 px-4 fundo-degrade hover:bg-blue-700 text-white font-semibold rounded-lg transition shadow-sm cursor-pointer"
+            >
+              Entrar
+            </button>
+            <button
+              id="btn-switch-mode"
+              type="button"
+              class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-lg transition cursor-pointer"
+            >
+              Criar conta
+            </button>
+          </div>
+
+          <!-- Mensagem de Feedback -->
+          <p
+            id="feedback-message"
+            role="status"
+            aria-live="polite"
+            class="min-h-[1.5rem] text-sm font-medium text-center text-blue-700"
+          ></p>
+        </form>
+
+        <!-- Login Social -->
+        <div class="pt-4 border-t border-slate-200 text-center space-y-4">
+          <p class="text-sm text-slate-500">Entre também com:</p>
+          <div class="text-center">
+            <div class="flex justify-center gap-8 text-3xl text-roxo-conexao">
+              <button href="https://github.com/login" aria-label="Entrar com GitHub"
+                ><i class="fa-brands fa-github"></i
+              ></button>
+              <a href="https://accounts.google.com/signin/v2/identifier" aria-label="Entrar com Google"
+                ><i class="fa-brands fa-google"></i
+              ></a>
+              <a href="https://www.linkedin.com/login/pt-br" aria-label="Entrar com LinkedIn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Painel Lateral da Marca -->
+    <aside class="flex flex-col justify-center items-center p-12 fundo-degrade text-white text-center space-y-8" aria-label="Conecta Mentor">
+      <img
+        src="assets\imagens\Logo branca.png"
+        alt="Conecta Mentor — conectando experiência e futuro"
+        width="668"
+        height="373"
+        class="max-w-md w-full h-auto"
+      />
+      <blockquote class="max-w-lg text-lg --font-texto italic leading-relaxed">
+        "O sucesso é a soma da preparação, oportunidade e ação. Planejamento e execução caminham juntos para resultados concretos"
+      </blockquote>
+    </aside>
+
+  </main>
+  <!-- Lógica em JavaScript -->
+  <script src="js\componentes\login.js"></script>
+</body>
 </html>
-
-
-
