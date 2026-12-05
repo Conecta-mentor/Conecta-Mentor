@@ -36,6 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const isMentorado = nextRole === "mentorado";
 
+    dataprovider("link", link(index.html));
+
     btnRoleMentorado.setAttribute("aria-pressed", String(isMentorado));
     btnRoleMentor.setAttribute("aria-pressed", String(!isMentorado));
 
@@ -120,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   socialButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const provider = button.getAttribute("data-provider");
+      const provider = button.getAttribute("href");
       setFeedback(`Continuar com ${provider}.`);
     });
   });
