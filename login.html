@@ -17,15 +17,15 @@
     />
 
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="flex min-h-screen flex-col">
 
-  <main class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+  <main class=" w-100% p-auto grid h-dvh grid-rows-2 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
     
     <!-- Painel do Formulário -->
-    <section class="flex flex-col justify-center items-center p-6 sm:p-12 bg-white" aria-labelledby="login-title">
-      <div class="w-full max-w-md space-y-6">
+    <section class=" hidden md:flex flex-col items-center overflow-hidden flex flex-col justify-center items-center p-10 sm:p-12 bg-white" aria-labelledby="login-title">
+      <div class="w-full max-w-md space-y-25">
         
-        <h1 id="login-title" class="--texto-titulo">Entrar na Conecta Mentor</h1>
+        <h1 id="login-title" class="--texto-titulo item-center justify-center">Login</h1>
 
         <!-- Seletor de Perfil (Role Switcher) -->
         <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
@@ -33,7 +33,7 @@
             id="btn-role-mentorado"
             type="button"
             aria-pressed="true"
-            class="py-2.5 text-sm font-semibold rounded-lg transition-all fundo-degrade text-white shadow-sm"
+            class="py-2.5 text-sm font-semibold rounded-lg transition-all border fundo-degrade text-white shadow-sm"
           >
             Mentorado
           </button>
@@ -41,14 +41,14 @@
             id="btn-role-mentor"
             type="button"
             aria-pressed="false"
-            class="py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900"
+            class="py-2.5 text-sm font-semibold rounded-lg transition-all border text-slate-600 hover:text-slate-900"
           >
             Mentor
           </button>
         </div>
 
         <!-- Formulário -->
-        <form id="login-form" class="space-y-4" novalidate>
+        <form id="login-form" class="space-y-6" novalidate>
           
           <!-- Campo E-mail -->
           <label class="block">
@@ -63,7 +63,7 @@
           </label>
 
           <!-- Campo Senha + Esqueci a senha -->
-          <div class="space-y-2">
+          <div class="space-y-6">
             <label class="relative flex items-center">
               <span class="sr-only">Senha</span>
               <input
@@ -80,45 +80,53 @@
                 aria-pressed="false"
                 class="absolute right-3 p-1 opacity-60 hover:opacity-100 transition-opacity focus:outline-none"
               >
-                <!-- Ajuste o caminho src conforme sua pasta de assets -->
+                <!-- botão olho
                 <img
                   src="assets\visibility_off_24dp_9F2CDC_FILL0_wght400_GRAD0_opsz24.svg"
                   alt=""
                   width="28"
                   height="25"
-                  class="w-7 h-auto"
+                  class="w-15 h-auto"
                 />
-              </button>
-            </label>
+              </button>-->
+            </label> 
 
-            <div class="flex justify-end">
-              <button
-                id="btn-forgot-password"
-                type="button"
-                class="text-sm font-medium text-blue-600 hover:underline focus:outline-none"
-              >
-                Esqueceu sua senha?
-              </button>
-            </div>
           </div>
 
-          <!-- Ações Principais -->
+                    <!-- Ações Principais -->
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <button
               id="btn-submit"
               type="submit"
               class="flex-1 py-3 px-4 fundo-degrade hover:bg-blue-700 text-white font-semibold rounded-lg transition shadow-sm cursor-pointer"
+              onclick="window.location.href='index.html'"
             >
               Entrar
             </button>
+          </div>
+
+          <div class="flex justify-left">
             <button
-              id="btn-switch-mode"
+              id="btn-forgot-password"
               type="button"
-              class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-lg transition cursor-pointer"
+              class="text-sm font-medium text-blue-600 hover:underline focus:outline-none"
             >
-              Criar conta
+              Esqueceu sua senha?
             </button>
           </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              id="btn-submit"
+              type="button"
+              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 font-semibold rounded-lg transition shadow-sm cursor-pointer"
+              onclick="window.location.href='cadastro.html'"
+            >
+              Criar uma conta
+            </button>
+          </div>
+
+
 
           <!-- Mensagem de Feedback -->
           <p
@@ -130,20 +138,31 @@
         </form>
 
         <!-- Login Social -->
-        <div class="pt-4 border-t border-slate-200 text-center space-y-4">
-          <p class="text-sm text-slate-500">Entre também com:</p>
-          <div class="text-center">
-            <div class="flex justify-center gap-8 text-3xl text-roxo-conexao">
-              <button href="https://github.com/login" aria-label="Entrar com GitHub"
-                ><i class="fa-brands fa-github"></i
-              ></button>
-              <a href="https://accounts.google.com/signin/v2/identifier" aria-label="Entrar com Google"
-                ><i class="fa-brands fa-google"></i
-              ></a>
-              <a href="https://www.linkedin.com/login/pt-br" aria-label="Entrar com LinkedIn"
-                ><i class="fa-brands fa-linkedin-in"></i
-              ></a>
-            </div>
+        <div class="flex justify-center items-center gap-6">
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://github.com/login'"
+            >
+              <img src="assets\fluent-mdl2_git-hub-logo.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://accounts.google.com/signin/v2/identifier'"
+            >
+              <img src="assets\akar-icons_google-fill.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://www.linkedin.com/login'"
+            >
+              <img src="assets\akar-icons_linkedin-fill.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+            
           </div>
         </div>
 
@@ -151,7 +170,7 @@
     </section>
 
     <!-- Painel Lateral da Marca -->
-    <aside class="flex flex-col justify-center items-center p-12 fundo-degrade text-white text-center space-y-8" aria-label="Conecta Mentor">
+    <aside class="fundo-degrade w-full flex-col items-center" aria-label="Conecta Mentor">
       <img
         src="assets\imagens\Logo branca.png"
         alt="Conecta Mentor — conectando experiência e futuro"
@@ -159,7 +178,7 @@
         height="373"
         class="max-w-md w-full h-auto"
       />
-      <blockquote class="max-w-lg text-lg --font-texto italic leading-relaxed">
+      <blockquote class="max-w-lg text-lg --font-texto text-white italic leading-relaxed">
         "O sucesso é a soma da preparação, oportunidade e ação. Planejamento e execução caminham juntos para resultados concretos"
       </blockquote>
     </aside>
@@ -169,3 +188,5 @@
   <script src="js\componentes\login.js"></script>
 </body>
 </html>
+
+
