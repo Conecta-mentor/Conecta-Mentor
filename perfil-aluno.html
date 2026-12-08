@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil | Conecta Mentor</title>
+  <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/componentes/cabecalho.css">
+  <link rel="stylesheet" href="css/componentes/rodape.css">
+  <link rel="stylesheet" href="css/perfil-aluno.css">
+</head>
+<body class="perfil-aluno">
+  <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
+  <header class="cabecalho-principal">
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+      <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+      <ul class="lista-links-navegacao">
+        <li><a href="catalogo-de-mentores.html">Encontrar mentores</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="index.html#planos">Planos</a></li>
+        <li><a href="index.html#seja-mentor">Seja mentor</a></li>
+      </ul>
+      <div class="acoes-cabecalho">
+        <label for="alternar-tema" class="botao-tema"><i class="fa-solid fa-sun icone-sol" aria-hidden="true"></i><i class="fa-solid fa-moon icone-lua" aria-hidden="true"></i><span class="rotulo-tema">Tema</span></label>
+        <a href="#mentorias-agendadas" class="botao-cabecalho-secundario">Minhas mentorias</a>
+        <a href="#perfil-aluno" class="botao-cabecalho-primario">Minha conta ▾</a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="alerta-perfil" class="alerta-perfil" role="status" aria-live="polite" hidden>
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span>Dados do perfil alterados com sucesso!</span>
+  </div>
+
+  <main id="perfil-aluno" class="conteudo-perfil-aluno">
+    <section class="cabeca-perfil" aria-labelledby="titulo-perfil">
+      <div class="avatar-aluno" aria-label="Foto do perfil ainda não adicionada">Foto</div>
+      <div>
+        <p class="sobretitulo-perfil">Meu perfil</p>
+        <h1 id="titulo-perfil">Mariana Alves</h1>
+        <p>Complete suas informações para receber sugestões de mentorias mais relevantes.</p>
+      </div>
+    </section>
+
+    <nav class="navegacao-perfil" aria-label="Seções do perfil">
+      <a class="aba-perfil ativa" href="#informacoes-pessoais">Informações pessoais</a>
+      <a class="aba-perfil" href="#favoritos">Favoritos</a>
+      <a class="aba-perfil" href="#mentorias-agendadas">Mentorias agendadas</a>
+    </nav>
+
+    <section id="informacoes-pessoais" class="secao-perfil" aria-labelledby="titulo-informacoes">
+      <h2 id="titulo-informacoes">Informações pessoais</h2>
+      <form id="formulario-perfil" class="cartao-edicao">
+        <fieldset>
+          <legend>Interesses</legend>
+          <div class="lista-chips" aria-label="Áreas de interesse">
+            <label><input type="checkbox" name="interesse" value="carreira" checked><span>Carreira</span></label>
+            <label><input type="checkbox" name="interesse" value="tecnologia"><span>Tecnologia</span></label>
+            <label><input type="checkbox" name="interesse" value="negocios"><span>Negócios</span></label>
+            <label><input type="checkbox" name="interesse" value="design"><span>Design</span></label>
+            <label><input type="checkbox" name="interesse" value="primeiro-emprego"><span>Primeiro emprego</span></label>
+            <label><input type="checkbox" name="interesse" value="transicao"><span>Transição de área</span></label>
+          </div>
+        </fieldset>
+
+        <label class="campo-formulario" for="linkedin"><span>LinkedIn</span><input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/seu-perfil"></label>
+
+        <div class="campo-formulario">
+          <span>Currículo</span>
+          <label class="area-upload" for="curriculo"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i><strong>PDF com até 5 MB</strong><em>Escolher arquivo</em></label>
+          <input id="curriculo" name="curriculo" type="file" accept="application/pdf" hidden>
+        </div>
+
+        <fieldset>
+          <legend>O que você quer desenvolver?</legend>
+          <div class="lista-chips" aria-label="Competências a desenvolver">
+            <label><input type="checkbox" name="desenvolver" value="comunicacao" checked><span>Comunicação</span></label>
+            <label><input type="checkbox" name="desenvolver" value="organizacao" checked><span>Organização</span></label>
+            <label><input type="checkbox" name="desenvolver" value="confianca"><span>Confiança</span></label>
+            <label><input type="checkbox" name="desenvolver" value="lideranca"><span>Liderança</span></label>
+            <label><input type="checkbox" name="desenvolver" value="gestao-tempo"><span>Gestão de tempo</span></label>
+            <label><input type="checkbox" name="desenvolver" value="inteligencia-emocional"><span>Inteligência emocional</span></label>
+          </div>
+        </fieldset>
+
+        <label class="campo-formulario" for="objetivo"><span>Seu objetivo</span><textarea id="objetivo" name="objetivo" rows="4" placeholder="Ex.: Conseguir meu primeiro emprego"></textarea></label>
+        <div class="acoes-formulario"><button type="reset" class="botao-descartar">Descartar</button><button type="submit" class="botao-confirmar">Confirmar</button></div>
+      </form>
+    </section>
+
+    <section id="favoritos" class="secao-perfil" aria-labelledby="titulo-favoritos">
+      <h2 id="titulo-favoritos">Favoritos</h2>
+      <div class="grade-favoritos">
+        <article class="cartao-favorito">
+          <header><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=80" alt="Camila Martins"><div><h3>Camila Martins</h3><p>Estratégia de negócios</p></div><button type="button" class="botao-coracao" aria-label="Remover Camila Martins dos favoritos"><i class="fa-solid fa-heart" aria-hidden="true"></i></button></header>
+          <div class="linha-favorito"><span class="etiqueta etiqueta-negocios">Negócios</span><span>★ 4.9 (31 avaliações)</span></div>
+          <p>Transforme ideias em prioridades claras para o seu negócio.</p>
+          <footer><strong>R$ 120 <small>/ 30 min</small></strong><a href="perfil-mentor.html">Ver perfil <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></footer>
+        </article>
+        <article class="cartao-favorito">
+          <header><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80" alt="Pedro Oliveira"><div><h3>Pedro Oliveira</h3><p>Marketing e crescimento</p></div><button type="button" class="botao-coracao" aria-label="Remover Pedro Oliveira dos favoritos"><i class="fa-solid fa-heart" aria-hidden="true"></i></button></header>
+          <div class="linha-favorito"><span class="etiqueta etiqueta-marketing">Marketing</span><span>★ 4.8 (54 avaliações)</span></div>
+          <p>Construa uma estratégia de aquisição com foco no que importa.</p>
+          <footer><strong>R$ 90 <small>/ 30 min</small></strong><a href="perfil-mentor.html">Ver perfil <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></footer>
+        </article>
+      </div>
+    </section>
+
+    <section id="mentorias-agendadas" class="secao-perfil" aria-labelledby="titulo-agendadas">
+      <h2 id="titulo-agendadas">Mentorias agendadas</h2>
+      <article class="cartao-agendamento">
+        <time class="bloco-data" datetime="2026-12-18T14:00"><strong>18</strong><span>Dez</span><small>2026</small></time>
+        <div class="detalhes-agendamento"><h3>Mentoria com Ana Costa</h3><p><i class="fa-regular fa-user" aria-hidden="true"></i> Product Manager Sênior <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 14:00 – 14:30</span></p><ul><li>Produto</li><li>Online</li><li>30 min</li></ul></div>
+        <a href="perfil-mentor.html" class="link-agendamento">Ver perfil</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape-principal">
+    <section class="conteudo-rodape" aria-label="Informações institucionais">
+      <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+      <ul class="links-rodape"><li><a href="#termos">Termos de uso</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#ajuda">Central de ajuda</a></li></ul>
+      <p class="direitos-autorais">© 2026 Conecta Mentor. Todos os direitos reservados.</p>
+    </section>
+  </footer>
+
+  <script>
+    function mostrarAlerta() {
+      const alerta = document.getElementById('alerta-perfil');
+      alerta.hidden = false;
+      requestAnimationFrame(() => alerta.classList.add('visivel'));
+      window.clearTimeout(mostrarAlerta.tempo);
+      mostrarAlerta.tempo = window.setTimeout(() => {
+        alerta.classList.remove('visivel');
+        window.setTimeout(() => { alerta.hidden = true; }, 250);
+      }, 4000);
+    }
+
+    document.getElementById('formulario-perfil').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      mostrarAlerta();
+    });
+  </script>
+</body>
+</html>
