@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,10 +18,10 @@
   </head>
 
   <body>
-    <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
+    <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] dark:--fundo-escuro">
       <!-- LADO ESQUERDO -->
       <section
-        class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade"
+        class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade dark:--fundo-degrade-dark"
       >
         <div class="w-full max-w-sm">
           <img
@@ -39,9 +39,9 @@
 
       <!-- LADO DIREITO -->
       <section class="flex justify-center overflow-y-auto px-6 py-4">
-<form class="flex w-[85%] flex-col justify-between gap-4 font-titulo">              <div>
-            <h1 class="mb-1 text-2xl">Conte sobre sua experiência</h1>
-            <p class="text-sm">
+<form class="flex w-[85%] flex-col justify-between gap-4 font-titulo">          <div>
+            <h1 class="mb-1 text-2xl dark:--titulo-tema-escuro">Conte sobre sua experiência</h1>
+            <p class="text-sm dark:--titulo-tema-escuro">
               Essas informações aparecem no seu perfil de mentor
             </p>
           </div>
@@ -55,7 +55,7 @@
                 id="cargo"
                 name="cargo"
                 placeholder="Ex: Gerente de Negócios"
-                class="h-11 w-full rounded-xl border border-azul-medio px-4 text-xs font-bold placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
+                class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro px-4 text-xs font-bold placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
               />
             </div>
 
@@ -67,7 +67,7 @@
                 id="experiencia"
                 name="experiencia"
                 required
-                class="h-11 w-full rounded-xl border border-azul-medio bg-white px-3 text-xs font-bold text-azul-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
+                class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
               >
                 <option value="" disabled selected>Selecione</option>
                 <option value="menos-1">Menos de 1 ano</option>
@@ -87,7 +87,7 @@
               name="bio"
               rows="4"
               placeholder="Em 2 ou 3 frases, diga como você pode ajudar."
-              class="h-24 w-full resize-none rounded-2xl border border-azul-medio p-4 text-xs font-bold placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
+              class="h-24 w-full resize-none rounded-2xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro p-4 text-xs font-bold placeholder:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
             ></textarea>
           </div>
 
@@ -170,7 +170,7 @@
               id="disponibilidade"
               name="disponibilidade"
               required
-              class="h-11 w-full rounded-xl border border-azul-medio bg-white px-3 text-xs font-bold text-azul-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
+              class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro"
             >
               <option value="" disabled selected>Selecione</option>
               <option value="ate-2">Até 2 horas por semana</option>
@@ -184,13 +184,13 @@
           <div class="flex justify-between">
             <a
               href="Cadastro.html"
-              class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio text-sm text-azul-escuro"
+              class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio dark:--borda-tema-escuro text-sm text-azul-escuro dark:--titulo-azul-tema-escuro"
               >Voltar</a
             >
 
             <button
               type="submit"
-              class="fundo-degrade h-11 w-48 rounded-full text-sm text-white"
+              class="fundo-degrade dark:--fundo-degrade-dark h-11 w-48 rounded-full text-sm text-white"
             >
               Concluir cadastro
             </button>
