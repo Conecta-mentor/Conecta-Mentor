@@ -100,9 +100,9 @@
 }
 
 /*tema escuro*/
-[data-theme="dark"] @utility fundo-degrade-dark {
-    background-color: linear-gradient(90deg, var(--color-azul-medio), var(--color-rosa-medio));
-},
+@utility fundo-degrade-dark {
+    background-image: linear-gradient(90deg, var(--color-azul-medio), var(--color-rosa-medio));
+}
 
 [data-theme="dark"]{
     --fundo-escuro: #161D2A;
