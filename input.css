@@ -5,6 +5,8 @@
 */
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 /*
    O Tailwind v4 detecta automaticamente as classes usadas nos arquivos
    HTML e JS do projeto. Os caminhos abaixo deixam isso explícito,
@@ -95,4 +97,16 @@
 /* Fundo em degradê azul escuro → vinho (botões, cabeçalho e rodapé) */
 @utility fundo-degrade {
     background-image: linear-gradient(90deg, var(--color-azul-escuro), var(--color-vinho-principal));
+}
+
+/*tema escuro*/
+[data-theme="dark"] @utility fundo-degrade-dark {
+    background-color: linear-gradient(90deg, var(--color-azul-medio), var(--color-rosa-medio));
+},
+
+[data-theme="dark"]{
+    --fundo-escuro: #161D2A;
+    --borda-tema-escuro: #558BEF; 
+    --color-texto-tema-escuro: #B8B8B8;
+    --titulo-tema-escuro: #FFFFFF;
 }
