@@ -1,218 +1,147 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Conecta Mentor</title>
 
-    <link href="./output.css" rel="stylesheet"/>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Mentor</title>
 
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
-    </style>
+  <link href="./output.css" rel="stylesheet" />
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
+  </style>
 
-  <body>
-    <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
-      <!-- LADO ESQUERDO -->
-      <section
-        class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade"
-      >
-        <div class="w-full max-w-sm">
-          <img
-            src="./assets/imagens/Logo branca.png"
-            alt="Conecta Mentor"
-            class="mb-28 w-70"
-          />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
 
-          <p class="max-w-sm text-[20px] font-bold leading-snug">
-            A verdadeira motivação vem da realização, do desenvolvimento
-            pessoal, da satisfação no trabalho e do reconhecimento.
-          </p>
+<body>
+  <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
+    <!-- LADO ESQUERDO -->
+    <section
+      class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade">
+      <div class="w-full max-w-sm">
+        <img src="./assets/imagens/Logo branca.png" alt="Conecta Mentor" class="mb-28 w-70" />
+
+        <p class="max-w-sm text-[20px] font-bold leading-snug">
+          A verdadeira motivação vem da realização, do desenvolvimento
+          pessoal, da satisfação no trabalho e do reconhecimento.
+        </p>
+      </div>
+    </section>
+
+    <!-- LADO DIREITO -->
+    <section class="flex justify-center overflow-y-auto px-6 py-3">
+      <form class="my-auto flex w-full max-w-[38rem] flex-col gap-4 font-titulo">
+        <h1 class="font-titulo text-2xl mb-[-0.5rem]">Conte um pouco sobre você</h1>
+        <fieldset>
+          <legend class="mb-2 font-texto">Seus interesses</legend>
+
+          <div class="grid grid-cols-4 gap-2 text-center [&_.chip]:py-2">
+            <label>
+              <input type="checkbox" name="interesses" value="carreira" class="sr-only" />
+              <span class="chip">Carreira</span>
+            </label>
+            <label>
+              <input type="checkbox" name="interesses" value="tecnologia" class="sr-only" />
+              <span class="chip">Tecnologia</span>
+            </label>
+            <label>
+              <input type="checkbox" name="interesses" value="negocios" class="sr-only" />
+              <span class="chip">Negócios</span>
+            </label>
+            <label>
+              <input type="checkbox" name="interesses" value="design" class="sr-only" />
+              <span class="chip">Design</span>
+            </label>
+            <label>
+              <input type="checkbox" name="interesses" value="primeiro-emprego" class="sr-only" />
+              <span class="chip">Primeiro Emprego</span>
+            </label>
+            <label>
+              <input type="checkbox" name="interesses" value="transicao-de-area" class="sr-only" />
+              <span class="chip">Transição de área</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="linkedin" class="mb-1 block text-sm font-bold">Linkedin</label>
+          <input type="url" id="linkedin" name="linkedin" placeholder="Link"
+            class="h-11 w-full rounded-2xl border border-azul-medio px-4 font-texto text-sm focus-visible:outline-2 focus-visible:outline-azul-escuro" />
         </div>
-      </section>
 
-      <!-- LADO DIREITO -->
-      <section class="flex justify-center overflow-y-auto px-6 py-3">
-        <form class="my-auto flex w-full max-w-xl flex-col gap-4 font-titulo">
-          <h1 class="font-texto text-2xl">Conte um pouco sobre você</h1>
+        <label class="block">
+          <span class="mb-1 block text-sm font-bold">Currículo</span>
+          <input type="file" id="curriculo" name="curriculo" accept=".pdf,application/pdf" class="peer sr-only" />
+          <span
+            class="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-azul-medio px-4 py-3 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul-escuro">
+            <span id="nome-arquivo" class="font-texto text-sm text-texto-secundario">PDF com até 5MB</span>
+            <span class="rounded-full border border-azul-medio px-4 py-2 text-xs fontext-azul-escuro">Escolher
+              arquivo</span>
+          </span>
+        </label>
 
-          <fieldset>
-            <legend class="mb-2 font-texto">Seus interesses</legend>
-            <div class="flex flex-wrap gap-2">
-              <label>
-                <input type="checkbox"name="interesses"value="carreira" class="sr-only"/>
-                <span class="chip">Carreira</span>
-              </label>
-
-              <label>
-                <input type="checkbox"name="interesses"value="tecnologia"class="sr-only"/>
-                <span class="chip">Tecnologia</span>
-              </label>
-
-              <label
-                ><input
-                  type="checkbox"
-                  name="interesses"
-                  value="negocios"
-                  class="sr-only"
-                /><span class="chip">Negócios</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="interesses"
-                  value="design"
-                  class="sr-only"
-                /><span class="chip">Design</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="interesses"
-                  value="primeiro-emprego"
-                  class="sr-only"
-                /><span class="chip">Primeiro Emprego</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="interesses"
-                  value="transicao-de-area"
-                  class="sr-only"
-                /><span class="chip">Transição de área</span></label
-              >
-            </div>
-          </fieldset>
-
-          <!-- LinkedIn -->
-          <div>
-            <label for="linkedin" class="mb-1 block text-sm font-bold"
-              >Linkedin</label
-            >
-            <input
-              type="url"
-              id="linkedin"
-              name="linkedin"
-              placeholder="Link"
-              class="h-11 w-full rounded-2xl border border-azul-medio px-4 font-texto text-sm focus-visible:outline-2 focus-visible:outline-azul-escuro"
-            />
+        <fieldset>
+          <legend class="mb-2 font-texto">
+            O que você quer desenvolver?
+          </legend>
+          <div class="flex flex-wrap items-start justify-start gap-2"> <label>
+              <input type="checkbox" name="desenvolver" value="comunicacao" class="sr-only" />
+              <span class="chip">Comunicação</span>
+            </label>
+            <label>
+              <input type="checkbox" name="desenvolver" value="organizacao" class="sr-only" />
+              <span class="chip">Organização</span>
+            </label>
+            <label>
+              <input type="checkbox" name="desenvolver" value="confianca" class="sr-only" />
+              <span class="chip">Confiança</span>
+            </label>
+            <label>
+              <input type="checkbox" name="desenvolver" value="gestao-de-tempo" class="sr-only" />
+              <span class="chip">Gestão de Tempo</span>
+            </label>
+            <label>
+              <input type="checkbox" name="desenvolver" value="lideranca" class="sr-only" />
+              <span class="chip">Liderança</span>
+            </label>
+            <label class="w-fit">
+              <input type="checkbox" name="desenvolver" value="inteligencia-emocional" class="sr-only" />
+              <span class="chip">Inteligência Emocional</span>
+            </label>
           </div>
+        </fieldset>
 
-          <!-- Currículo -->
-          <label class="block">
-            <span class="mb-1 block text-sm font-bold">Currículo</span>
-            <input type="file"id="curriculo"name="curriculo" accept=".pdf,application/pdf"class="peer sr-only"/>
-            <span class="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-azul-medio px-4 py-3 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul-escuro">
-              <span
-                id="nome-arquivo"
-                class="font-texto text-sm text-texto-secundario"
-                >PDF com até 5MB</span>
-              <span class="rounded-full border border-azul-medio px-4 py-2 text-xs fontext-azul-escuro">Escolher arquivo</span>
-            </span>
-          </label>
+        <div>
+          <label for="objetivo" class="mb-1 block text-sm font-bold">Qual seu principal objetivo hoje?</label>
+          <textarea id="objetivo" name="objetivo" rows="3" placeholder="Ex.: Conseguir meu primeiro emprego"
+            class="h-16 w-full resize-none rounded-2xl border border-azul-medio p-4 font-texto text-sm focus-visible:outline-2 focus-visible:outline-azul-escuro"></textarea>
+        </div>
 
-          <fieldset>
-            <legend class="mb-2 font-texto">
-              O que você quer desenvolver?
-            </legend>
-            <div class="flex flex-wrap gap-2">
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="comunicacao"
-                  class="sr-only"
-                /><span class="chip">Comunicação</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="organizacao"
-                  class="sr-only"
-                /><span class="chip">Organização</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="confianca"
-                  class="sr-only"
-                /><span class="chip">Confiança</span></label>
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="gestao-de-tempo"
-                  class="sr-only"
-                /><span class="chip">Gestão de Tempo</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="lideranca"
-                  class="sr-only"
-                /><span class="chip">Liderança</span></label
-              >
-              <label
-                ><input
-                  type="checkbox"
-                  name="desenvolver"
-                  value="inteligencia-emocional"
-                  class="sr-only"
-                /><span class="chip">Inteligência Emocional</span></label
-              >
-            </div>
-          </fieldset>
+        <div class="flex justify-between">
+          <a href="Cadastro.html"
+            class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio text-sm text-azul-escuro">Voltar</a>
 
-          <!-- Objetivo -->
-          <div>
-            <label for="objetivo" class="mb-1 block text-sm font-bold"
-              >Qual seu principal objetivo hoje?</label
-            >
-            <textarea
-              id="objetivo"
-              name="objetivo"
-              rows="3"
-              placeholder="Ex.: Conseguir meu primeiro emprego"
-              class="h-16 w-full resize-none rounded-2xl border border-azul-medio p-4 font-texto text-sm focus-visible:outline-2 focus-visible:outline-azul-escuro"
-            ></textarea>
-          </div>
+          <button type="submit" class="fundo-degrade h-11 w-48 rounded-full text-sm text-white ">
+            Concluir cadastro
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
 
-          <!-- Botões -->
-          <div class="flex justify-between">
-            
-            <a
-              href="Cadastro.html"
-              class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio text-sm text-azul-escuro">Voltar</a>
+  <script>
 
-            <button
-              type="submit"
-              class="fundo-degrade h-11 w-48 rounded-full text-sm text-white">
-              Concluir cadastro
-            </button>
-          </div>
-        </form>
-      </section>
-    </main>
+    const arquivo = document.getElementById("curriculo");
+    const nomeArquivo = document.getElementById("nome-arquivo");
 
-    <script>
-      // Mostra o nome do arquivo escolhido //
-      const arquivo = document.getElementById("curriculo");
-      const nomeArquivo = document.getElementById("nome-arquivo");
+    arquivo.addEventListener("change", function () {
+      nomeArquivo.textContent = arquivo.files[0]
+        ? arquivo.files[0].name
+        : "PDF com até 5MB";
+    });
+  </script>
+</body>
 
-      arquivo.addEventListener("change", function () {
-        nomeArquivo.textContent = arquivo.files[0]
-          ? arquivo.files[0].name
-          : "PDF com até 5MB";
-      });
-    </script>
-  </body>
 </html>

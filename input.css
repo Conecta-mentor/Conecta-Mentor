@@ -64,9 +64,9 @@
 
 /* Suzane */
 @layer components {
-  .chip {
-    @apply block cursor-pointer rounded-full border border-azul-medio px-4 py-1.5 text-xs font-bold text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
-  }
+ .chip {
+  @apply block min-w-28 cursor-pointer rounded-full border border-azul-medio px-2 py-3 text-center text-xs font-bold whitespace-nowrap text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
+}
 
   /* quando o checkbox ao lado está marcado */
   input:checked + .chip {
