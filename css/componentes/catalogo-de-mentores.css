@@ -644,8 +644,19 @@ body:has(#alternar-tema:checked) .texto-faixa-promocional strong {
   margin-top: 0.25rem;
 }
 
+.lista-periodos label,
+.lista-duracoes label {
+  display: block;
+}
+
 .botao-periodo,
 .botao-duracao {
+  text-align: center;
+}
+
+.botao-periodo,
+.botao-duracao {
+  display: block;
   width: 100%;
   padding: 0.38rem 0.25rem;
   border-radius: 7px;
@@ -658,11 +669,17 @@ body:has(#alternar-tema:checked) .texto-faixa-promocional strong {
   transition: all 0.15s ease;
 }
 
-.botao-periodo.ativo,
-.botao-duracao.ativo {
+.lista-periodos input:checked + .botao-periodo,
+.lista-duracoes input:checked + .botao-duracao {
   background-color: var(--cor-primaria);
   border-color: var(--cor-primaria);
   color: #ffffff;
+}
+
+.lista-periodos input:focus-visible + .botao-periodo,
+.lista-duracoes input:focus-visible + .botao-duracao {
+  outline: 2px solid var(--cor-primaria-clara);
+  outline-offset: 2px;
 }
 
 .botao-limpar-filtros {

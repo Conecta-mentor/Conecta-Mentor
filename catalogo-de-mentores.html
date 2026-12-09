@@ -151,18 +151,48 @@
             <label class="rotulo-data" for="data-mentoria">Selecione uma data</label>
             <input type="date" id="data-mentoria" name="data" class="campo-data">
             <ul class="lista-periodos">
-              <li><button type="button" class="botao-periodo">Manhã</button></li>
-              <li><button type="button" class="botao-periodo ativo">Tarde</button></li>
-              <li><button type="button" class="botao-periodo">Noite</button></li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="periodo" value="manha">
+                  <span class="botao-periodo">Manhã</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="periodo" value="tarde" checked>
+                  <span class="botao-periodo">Tarde</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="periodo" value="noite">
+                  <span class="botao-periodo">Noite</span>
+                </label>
+              </li>
             </ul>
           </fieldset>
 
           <fieldset class="grupo-filtro">
             <legend class="legenda-filtro">Duração da sessão</legend>
             <ul class="lista-duracoes">
-              <li><button type="button" class="botao-duracao ativo">30 min</button></li>
-              <li><button type="button" class="botao-duracao">45 min</button></li>
-              <li><button type="button" class="botao-duracao">60 min</button></li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="duracao" value="30" checked>
+                  <span class="botao-duracao">30 min</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="duracao" value="45">
+                  <span class="botao-duracao">45 min</span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input class="texto-oculto-acessivel" type="radio" name="duracao" value="60">
+                  <span class="botao-duracao">60 min</span>
+                </label>
+              </li>
             </ul>
           </fieldset>
 
