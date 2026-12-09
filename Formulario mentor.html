@@ -18,7 +18,9 @@
   </head>
 
   <body>
-    <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] dark:--fundo-escuro">
+    <main
+      class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr] dark:--fundo-escuro"
+    >
       <!-- LADO ESQUERDO -->
       <section
         class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade dark:--fundo-degrade-dark"
@@ -39,14 +41,16 @@
 
       <!-- LADO DIREITO -->
       <section class="flex justify-center overflow-y-auto px-6 py-4">
-<form class="flex w-[85%] flex-col justify-between gap-4 font-titulo">          <div>
-            <h1 class="mb-1 text-2xl dark:--titulo-tema-escuro">Conte sobre sua experiência</h1>
+        <form class="flex w-[85%] flex-col justify-between gap-4 font-titulo">
+          <div>
+            <h1 class="mb-1 text-2xl dark:--titulo-tema-escuro">
+              Conte sobre sua experiência
+            </h1>
             <p class="text-sm dark:--titulo-tema-escuro">
               Essas informações aparecem no seu perfil de mentor
             </p>
           </div>
 
-        
           <div class="grid grid-cols-2 gap-4">
             <div>
               <label for="cargo" class="mb-1 block text-sm">Cargo Atual</label>
@@ -79,7 +83,6 @@
             </div>
           </div>
 
-          
           <div>
             <label for="bio" class="mb-1 block text-sm">Mini Bio</label>
             <textarea
@@ -91,7 +94,6 @@
             ></textarea>
           </div>
 
-          
           <fieldset>
             <legend class="mb-2 text-sm">Temas que você mentora.</legend>
             <div class="flex flex-wrap gap-2">
@@ -198,5 +200,14 @@
         </form>
       </section>
     </main>
+
+    <script>
+      function verificarTema() {
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.body.classList.add("dark");
+        }
+      }
+      verificarTema();
+    </script>
   </body>
 </html>

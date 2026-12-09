@@ -19,7 +19,7 @@
 </head>
 <body class="flex min-h-screen flex-col dark:--fundo-escuro">
 
-  <main class=" w-100% p-auto grid h-dvh grid-rows-2 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
+  <main class="w-full grid min-h-screen md:grid-cols-[41%_1fr] flex-auto">
     
     <!-- Painel do Formulário -->
     <section class="flex flex-col items-center dark:--fundo-escuro flex flex-col justify-center items-center p-18 sm:p-10 bg-white" aria-labelledby="login-title">
@@ -48,7 +48,7 @@
         </div>
 
         <!-- Formulário -->
-        <form id="login-form" class="space-y-12 dark:--fundo-escuro" novalidate>
+        <form id="login-form" class="space-y-10 dark:--fundo-escuro" novalidate>
           
           <!-- Campo E-mail -->
           <label class="block">
@@ -105,7 +105,7 @@
             </button>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
             <button
               id="btn-submit"
               type="button"
@@ -160,14 +160,14 @@
     </section>
 
     <!-- Painel Lateral da Marca -->
-    <aside class="hidden md:flex flex-col items-center overflow-hidden w-full fundo-degrade dark:--fundo-degrade-dark" aria-label="Conecta Mentor">
+    <aside class="hidden md:flex flex-col items-center justify-center overflow-hidden w-full fundo-degrade dark:--fundo-degrade-dark" aria-label="Conecta Mentor">
       <img src="assets\imagens\Logo branca.png"
         alt="Conecta Mentor — conectando experiência e futuro"
         width="630"
         height="373"
         class="max-w-md mb-16 w-70"
       />
-      <blockquote class="max-w-lg item-center text-lg  --font-texto dark:--font-texto-dark text-white italic text-center px-10 sm:px-20 md:px-10 lg:px-20">
+      <blockquote class="max-w-lg item-center text-lg  --font-texto text-white italic text-center px-10 sm:px-20 md:px-10 lg:px-20">
         "O sucesso é a soma da preparação, oportunidade e ação. Planejamento e execução caminham juntos para resultados concretos"
       </blockquote>
     </aside>
@@ -175,7 +175,10 @@
   </main>
   <!-- Lógica em JavaScript -->
   <script src="js\componentes\login.js"></script>
+  <script>function verificarTema(){
+if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+document.body.classList.add('dark');
+}}
+verificarTema();</script>
 </body>
 </html>
-
-
