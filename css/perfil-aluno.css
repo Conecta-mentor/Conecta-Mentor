@@ -5,6 +5,7 @@
   --aluno-texto-suave: #64718e;
   --aluno-borda: #cfd9ec;
   --aluno-fundo: #fbfcff;
+  --aluno-rosa-claro: #f4a0c4;
 }
 
 * {
@@ -21,9 +22,9 @@
 }
 
 .conteudo-perfil-aluno {
-  width: min(1320px, calc(100% - 48px));
+  width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 64px 0 88px;
+  padding: 42px 0 64px;
 }
 
 .cabeca-perfil {
@@ -31,17 +32,17 @@
   justify-items: center;
   gap: 18px;
   text-align: center;
-  padding: 12px 0 52px;
+  padding: 6px 0 36px;
 }
 
 .avatar-aluno {
   display: grid;
   place-items: center;
-  width: clamp(180px, 23vw, 310px);
+  width: clamp(160px, 19vw, 258px);
   aspect-ratio: 1;
   color: #111;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 3.15rem);
   background: #dedede;
   border: 10px solid var(--aluno-vinho);
   border-radius: 50%;
@@ -49,18 +50,23 @@
 }
 
 .sobretitulo-perfil {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
   margin: 0 0 4px;
   color: var(--aluno-vinho);
   font-size: .8rem;
   font-weight: 800;
   letter-spacing: .11em;
+  line-height: 1.2;
   text-transform: uppercase;
+  background: transparent !important;
 }
 
 .cabeca-perfil h1 {
   margin: 0;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  font-size: clamp(1.65rem, 3.5vw, 2.4rem);
 }
 
 .cabeca-perfil p:last-child {
@@ -71,31 +77,48 @@
 
 .navegacao-perfil {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(18px, 5vw, 56px);
-  margin-bottom: 58px;
-  overflow-x: auto;
+  margin-bottom: 42px;
+  overflow: visible;
   border-bottom: 1px solid #dce4f3;
 }
 
 .aba-perfil {
+  position: relative;
   display: block;
   flex: 0 0 auto;
   padding: 0 18px 15px;
   color: #151515;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-size: clamp(.96rem, 2vw, 1.28rem);
   text-decoration: none;
-  border-bottom: 3px solid transparent;
+  transition: color .2s ease;
 }
 
-.aba-perfil.ativa {
+.aba-perfil::after {
+  position: absolute;
+  right: 18px;
+  bottom: -1px;
+  left: 18px;
+  height: 3px;
+  content: "";
+  background: var(--aluno-vinho);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+.aba-perfil:hover {
   color: var(--aluno-vinho);
-  font-weight: 700;
-  border-color: var(--aluno-vinho);
+}
+
+.aba-perfil:hover::after {
+  transform: scaleX(1);
 }
 
 .secao-perfil {
-  margin-top: 72px;
+  margin-top: 50px;
   scroll-margin-top: 100px;
 }
 
@@ -103,10 +126,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 30px;
+  margin: 0 0 26px;
   color: #111;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.4rem, 2.7vw, 2.05rem);
 }
 
 .secao-perfil h2::before {
@@ -118,8 +141,8 @@
 
 .cartao-edicao {
   display: grid;
-  gap: 35px;
-  padding: clamp(24px, 4vw, 50px);
+  gap: 26px;
+  padding: clamp(20px, 3.2vw, 40px);
   background: #fff;
   border: 2px solid var(--aluno-azul);
   border-radius: 34px;
@@ -138,7 +161,7 @@
   margin-bottom: 18px;
   color: #161616;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-size: clamp(1.18rem, 2.2vw, 1.62rem);
   font-weight: 700;
 }
 
@@ -163,10 +186,10 @@
 
 .lista-chips span {
   display: block;
-  padding: 10px 30px;
+  padding: 9px 26px;
   color: var(--aluno-azul);
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-size: clamp(.95rem, 1.8vw, 1.22rem);
   font-weight: 700;
   text-align: center;
   border: 1.5px solid var(--aluno-azul);
@@ -187,7 +210,7 @@
 .campo-formulario input,
 .campo-formulario textarea {
   width: 100%;
-  padding: 18px 22px;
+  padding: 16px 20px;
   color: #182b55;
   font: inherit;
   font-size: 1rem;
@@ -214,7 +237,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  min-height: 210px;
+  min-height: 190px;
   padding: 24px;
   color: #a4a4a4;
   text-align: center;
@@ -253,9 +276,9 @@
 
 .acoes-formulario button {
   min-width: 180px;
-  padding: 15px 28px;
+  padding: 13px 25px;
   font-family: "Montagu Slab", serif;
-  font-size: 1.35rem;
+  font-size: 1.22rem;
   font-weight: 700;
   cursor: pointer;
   border-radius: 22px;
@@ -282,13 +305,13 @@
 .grade-favoritos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 34px;
+  gap: 28px;
 }
 
 .cartao-favorito {
   display: grid;
-  gap: 20px;
-  padding: 27px;
+  gap: 18px;
+  padding: 24px;
   background: #fff;
   border: 1px solid #dbe3f2;
   border-radius: 20px;
@@ -312,7 +335,7 @@
 .cartao-agendamento h3 {
   margin: 0;
   font-family: "Montagu Slab", serif;
-  font-size: 1.35rem;
+  font-size: 1.22rem;
 }
 
 .cartao-favorito header p,
@@ -390,8 +413,8 @@
 .cartao-agendamento {
   display: flex;
   align-items: center;
-  gap: 30px;
-  padding: 28px;
+  gap: 26px;
+  padding: 24px;
   background: #fff;
   border-radius: 22px;
   box-shadow: 0 12px 25px rgba(21, 36, 77, .18);
@@ -399,7 +422,7 @@
 
 .bloco-data {
   display: grid;
-  flex: 0 0 120px;
+  flex: 0 0 108px;
   place-items: center;
   padding: 15px;
   color: #073c59;
@@ -410,13 +433,13 @@
 }
 
 .bloco-data strong {
-  font-size: 3.1rem;
+  font-size: 2.8rem;
   line-height: 1;
 }
 
 .bloco-data span {
   font-family: "Montagu Slab", serif;
-  font-size: 1.45rem;
+  font-size: 1.3rem;
 }
 
 .bloco-data small {
@@ -428,7 +451,7 @@
 }
 
 .detalhes-agendamento h3 {
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: clamp(1.28rem, 2.6vw, 1.8rem);
 }
 
 .detalhes-agendamento p {
@@ -491,6 +514,16 @@ body:has(#alternar-tema:checked).perfil-aluno {
   --aluno-fundo: #090d16;
 }
 
+.perfil-aluno:has(#alternar-tema:checked) .avatar-aluno {
+  border-color: var(--aluno-rosa-claro);
+}
+
+.perfil-aluno:has(#alternar-tema:checked) .sobretitulo-perfil,
+.perfil-aluno:has(#alternar-tema:checked) .secao-perfil h2::before {
+  color: var(--aluno-rosa-claro);
+  background-color: var(--aluno-rosa-claro);
+}
+
 .perfil-aluno:has(#alternar-tema:checked) .cabeca-perfil h1,
 .perfil-aluno:has(#alternar-tema:checked) .secao-perfil h2,
 .perfil-aluno:has(#alternar-tema:checked) .cartao-edicao legend,
@@ -520,9 +553,12 @@ body:has(#alternar-tema:checked).perfil-aluno {
   color: #cbd5e1;
 }
 
-.perfil-aluno:has(#alternar-tema:checked) .aba-perfil.ativa {
-  color: #f9a8d4;
-  border-color: #f9a8d4;
+.perfil-aluno:has(#alternar-tema:checked) .aba-perfil:hover {
+  color: var(--aluno-rosa-claro);
+}
+
+.perfil-aluno:has(#alternar-tema:checked) .aba-perfil:hover::after {
+  background-color: var(--aluno-rosa-claro);
 }
 
 .perfil-aluno:has(#alternar-tema:checked) .cartao-favorito footer {
@@ -531,7 +567,7 @@ body:has(#alternar-tema:checked).perfil-aluno {
 
 @media (max-width: 800px) {
   .conteudo-perfil-aluno {
-    width: min(100% - 32px, 1320px);
+    width: min(100% - 32px, 1120px);
     padding-top: 36px;
   }
 

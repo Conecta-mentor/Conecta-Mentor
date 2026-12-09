@@ -13,6 +13,7 @@
    garantindo a leitura dos componentes JavaScript.
 */
 @source "./*.html";
+@source "./perfis-mentores/**/*.html";
 @source "./js/**/*.js";
 
 /*

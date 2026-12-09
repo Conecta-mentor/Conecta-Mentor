@@ -792,6 +792,12 @@ body:has(#alternar-tema:checked) .titulo-catalogo {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
+.botao-favoritar[aria-pressed="true"] {
+  color: #9d174d;
+  background-color: #fce7f3;
+  border-color: #f9a8d4;
+}
+
 .botao-favoritar:hover {
   color: #e11d48;
   border-color: #e11d48;
