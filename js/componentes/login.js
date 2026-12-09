@@ -36,8 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const isMentorado = nextRole === "mentorado";
 
-    dataprovider("link", link(index.html));
-
     btnRoleMentorado.setAttribute("aria-pressed", String(isMentorado));
     btnRoleMentor.setAttribute("aria-pressed", String(!isMentorado));
 
@@ -113,7 +111,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Event Listeners
   btnRoleMentorado.addEventListener("click", () => selectRole("mentorado"));
   btnRoleMentor.addEventListener("click", () => selectRole("mentor"));
-  btnSwitchMode.addEventListener("click", switchMode);
+  if (btnSwitchMode) {
+    btnSwitchMode.addEventListener("click", switchMode);
+  }
   btnTogglePassword.addEventListener("click", togglePasswordVisibility);
 
   btnForgotPassword.addEventListener("click", () => {

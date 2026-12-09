@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,15 +17,15 @@
     />
 
 </head>
-<body class="flex min-h-screen flex-col">
+<body class="flex min-h-screen flex-col dark:--fundo-escuro">
 
-  <main class=" w-100% p-auto grid h-dvh grid-rows-2 overflow-hidden md:grid-cols-[41%_1fr] flex-auto">
+  <main class="w-full grid min-h-screen md:grid-cols-[41%_1fr] flex-auto">
     
     <!-- Painel do Formulário -->
-    <section class=" hidden md:flex flex-col items-center overflow-hidden flex flex-col justify-center items-center p-20 sm:p-10 bg-white" aria-labelledby="login-title">
+    <section class="flex flex-col items-center dark:--fundo-escuro flex flex-col justify-center items-center p-18 sm:p-10 bg-white" aria-labelledby="login-title">
       <div class="w-full max-w-md space-y-25">
         
-        <h1 id="login-title" class="--texto-titulo text-2xl font-semibold justify-items-center inset-x-0 top-0">Login</h1>
+        <h1 id="login-title" class="--texto-titulo dark:--titulo-escuro text-2xl font-semibold justify-items-center">Login</h1>
 
         <!-- Seletor de Perfil (Role Switcher) -->
         <div class="grid grid-cols-2 gap-12 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
@@ -33,7 +33,7 @@
             id="btn-role-mentorado"
             type="button"
             aria-pressed="true"
-            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border fundo-degrade text-white shadow-sm"
+            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border fundo-degrade dark:--fundo-degrade-dark text-white shadow-sm"
           >
             Mentorado
           </button>
@@ -48,7 +48,7 @@
         </div>
 
         <!-- Formulário -->
-        <form id="login-form" class="space-y-12" novalidate>
+        <form id="login-form" class="space-y-10 dark:--fundo-escuro" novalidate>
           
           <!-- Campo E-mail -->
           <label class="block">
@@ -58,7 +58,7 @@
               type="email"
               placeholder="E-mail"
               autocomplete="email"
-              class="w-full px-4 py-3 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:--borda-tema-escuro dark:focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
             />
           </label>
 
@@ -71,7 +71,7 @@
                 type="password"
                 placeholder="Senha"
                 autocomplete="current-password"
-                class="w-full px-4 py-3 pr-14 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                class="w-full px-4 py-3 pr-12 rounded-2xl border border-slate-300 dark:--borda-tema-escuro dark:focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
               />
               <button
                 id="btn-toggle-password"
@@ -89,7 +89,7 @@
             <button
               id="btn-submit"
               type="submit"
-              class="flex-1 py-3 px-4 fundo-degrade hover:bg-blue-700 text-white font-semibold rounded-2xl transition shadow-sm cursor-pointer"
+              class="flex-1 py-3 px-4 fundo-degrade dark:--fundo-degrade-dark hover:bg-blue-700 text-white font-semibold rounded-2xl transition shadow-sm cursor-pointer"
             >
               Entrar
             </button>
@@ -99,17 +99,17 @@
             <button
               id="btn-forgot-password"
               type="button"
-              class="text-sm font-medium text-blue-600 hover:underline focus:outline-none"
+              class="text-sm font-medium text-blue-600 dark:--titulo-azul-tema-escuro hover:underline focus:outline-none"
             >
               Esqueceu sua senha?
             </button>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
             <button
               id="btn-submit"
               type="button"
-              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 font-semibold rounded-2xl transition shadow-sm cursor-pointer"
+              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 dark:--borda-tema-escuro font-semibold rounded-2xl transition shadow-sm cursor-pointer"
               onclick="window.location.href='cadastro.html'"
             >
               Criar uma conta
@@ -123,12 +123,12 @@
             id="feedback-message"
             role="status"
             aria-live="polite"
-            class="min-h-[1.5rem] text-sm font-medium text-center text-blue-700"
+            class="min-h-[1rem] text-sm font-medium text-center text-blue-700"
           ></p>
         </form>
 
         <!-- Login Social -->
-        <div class="flex justify-center items-center gap-6">
+        <div class="flex justify-center items-center gap-4">
             <button
               type="button"
               class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
@@ -160,7 +160,7 @@
     </section>
 
     <!-- Painel Lateral da Marca -->
-    <aside class=" w-full fundo-degrade flex-col aria-label="Conecta Mentor">
+    <aside class="hidden md:flex flex-col items-center justify-center overflow-hidden w-full fundo-degrade dark:--fundo-degrade-dark" aria-label="Conecta Mentor">
       <img src="assets\imagens\Logo branca.png"
         alt="Conecta Mentor — conectando experiência e futuro"
         width="630"
@@ -175,7 +175,10 @@
   </main>
   <!-- Lógica em JavaScript -->
   <script src="js\componentes\login.js"></script>
+  <script>function verificarTema(){
+if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+document.body.classList.add('dark');
+}}
+verificarTema();</script>
 </body>
 </html>
-
-
