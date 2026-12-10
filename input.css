@@ -16,6 +16,8 @@
 @source "./perfis-mentores/**/*.html";
 @source "./js/**/*.js";
 
+
+
 /*
    Cores e fontes do projeto (identidade visual Conecta Mentor).
    Para adicionar uma nova cor, crie uma variável aqui:
@@ -111,4 +113,46 @@
     --color-texto-tema-escuro: #B8B8B8;
     --titulo-tema-escuro: #FFFFFF;
     --titulo-azul-tema-escuro: #558BEF;
+}
+
+html[data-theme="dark"] .pagina-formulario,
+html[data-theme="dark"] .pagina-formulario :is(main, main > section:has(form)) {
+    background-color: #090d16;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(h1, h2, h3, p, label, legend, span) {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+    border-color: #3b82f6;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main .chip {
+    border-color: #3b82f6;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(.text-azul-escuro, .text-slate-600, .text-slate-900, .text-texto-secundario, .text-gray-800) {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .pagina-formulario main .text-blue-600 {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .pagina-formulario main .bg-slate-100 {
+    background-color: #1e293b;
+}
+
+html[data-theme="dark"] .pagina-formulario main .fundo-degrade {
+    background-image: linear-gradient(90deg, #558bef, #ef59a0);
 }

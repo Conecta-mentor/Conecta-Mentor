@@ -45,3 +45,36 @@
     left: 1.25rem;
   }
 }
+
+body:has(#alternar-tema:checked) main {
+  background-color: #090d16;
+  color: #cbd5e1;
+}
+
+body:has(#alternar-tema:checked) main :is(h1, h2, h3, strong, .text-black) {
+  color: #f8fafc !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500) {
+  color: #cbd5e1 !important;
+}
+
+body:has(#alternar-tema:checked) main .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.bg-white, .bg-white\/95, .bg-pink-50, article) {
+  background-color: #111827 !important;
+}
+
+body:has(#alternar-tema:checked) main #avaliacoes > div.mt-8 {
+  background-color: #1e293b !important;
+}
+
+body:has(#alternar-tema:checked) main nav[aria-label="Navegação do perfil"] {
+  background-color: rgba(17, 24, 39, 0.95) !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.border-gray-200, .border-gray-300, .border-gray-400) {
+  border-color: #334155;
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
@@ -7,6 +7,7 @@
   <title>Conecta Mentor</title>
 
   <link href="./output.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
@@ -15,8 +16,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 
-<body>
-  <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
+<body class="pagina-formulario">
+  <main class="relative grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
+    <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
+      <button type="button" id="alternar-tema" aria-label="Ativar tema escuro" aria-pressed="false"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11">
+        <i id="icone-tema" class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+    </header>
+
     <!-- LADO ESQUERDO -->
     <section
       class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade">
@@ -129,6 +137,7 @@
       </form>
     </section>
   </main>
+  <script src="js/tema-escuro.js"></script>
 </body>
 
 </html>

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Conecta Mentor - Login</title>
   <!-- Importação do Tailwind CSS via CDN -->
     <link href="./output.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
@@ -17,9 +18,15 @@
     />
 
 </head>
-<body class="flex min-h-screen flex-col dark:--fundo-escuro">
+<body class="pagina-formulario flex min-h-screen flex-col">
 
-  <main class="w-full grid min-h-screen md:grid-cols-[41%_1fr] flex-auto">
+  <main class="relative w-full grid min-h-screen md:grid-cols-[41%_1fr] flex-auto">
+    <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
+      <button type="button" id="alternar-tema" aria-label="Ativar tema escuro" aria-pressed="false"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11">
+        <i id="icone-tema" class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+    </header>
     
     <!-- Painel do Formulário -->
     <section class="flex flex-col items-center dark:--fundo-escuro flex flex-col justify-center items-center p-18 sm:p-10 bg-white" aria-labelledby="login-title">
@@ -80,6 +87,7 @@
                 aria-pressed="false"
                 class="absolute right-3 p-1 opacity-60 hover:opacity-100 transition-opacity focus:outline-none"
               >
+              </button>
             </label> 
 
           </div>
@@ -175,10 +183,6 @@
   </main>
   <!-- Lógica em JavaScript -->
   <script src="js\componentes\login.js"></script>
-  <script>function verificarTema(){
-if(window.matchMedia('(prefers-color-scheme: dark)').matches){
-document.body.classList.add('dark');
-}}
-verificarTema();</script>
+  <script src="js/tema-escuro.js"></script>
 </body>
 </html>
