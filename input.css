@@ -1,0 +1,158 @@
+/*
+   Arquivo de ENTRADA do Tailwind CSS.
+   Compilado pelo Tailwind CLI para: output.css (não edite o output.css).
+   Comando: npm run dev:css  (ou npm run build:css para a versão final)
+*/
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+   O Tailwind v4 detecta automaticamente as classes usadas nos arquivos
+   HTML e JS do projeto. Os caminhos abaixo deixam isso explícito,
+   garantindo a leitura dos componentes JavaScript.
+*/
+@source "./*.html";
+@source "./perfis-mentores/**/*.html";
+@source "./js/**/*.js";
+
+
+
+/*
+   Cores e fontes do projeto (identidade visual Conecta Mentor).
+   Para adicionar uma nova cor, crie uma variável aqui:
+   --color-nome  =>  gera bg-nome, text-nome, border-nome, from-nome...
+   "static" mantém todas as variáveis disponíveis também no CSS personalizado
+   (ex.: var(--color-vinho-principal) em index.css e nos componentes).
+*/
+@theme static {
+    /* Paleta principal */
+    --color-azul-principal: #04344E;
+    --color-vinho-principal: #760F3D;
+
+    /* Paleta da identidade visual */
+    --color-azul-claro: #A0CFF4;
+    --color-azul-medio: #558BEF;
+    --color-azul-escuro: #0F2C76;
+    --color-vinho-escuro: #760F3D;
+    --color-rosa-medio: #EF59A0;
+    --color-rosa-claro: #F4A0C4;
+    --color-roxo-conexao: #8A4BE0; /* tom intermediário do degradê azul → rosa */
+
+    /* Neutros */
+    --color-fundo-alternativo: #F8F8F8;
+    --color-branco: #FFFFFF;
+    --color-texto-principal: #1F1F1F;
+    --color-texto-secundario: #6B6B6B;
+    --color-borda-suave: #E4E4E4;
+    --color-estrela: #F5B301;
+
+    /* Tipografia */
+    --font-titulo: "Montagu Slab", Georgia, serif;
+    --font-texto: "Inter", system-ui, sans-serif;
+}
+
+/* Fonte padrão do documento */
+@layer base {
+    body {
+        font-family: var(--font-texto);
+        color: var(--color-texto-principal);
+    }
+}
+
+/* Suzane  */
+@layer base {
+    html {
+        font-size: clamp(13px, 2.1vh, 18px);
+    }
+}
+
+/* Suzane */
+@layer components {
+ .chip {
+  @apply block min-w-28 cursor-pointer rounded-full border border-azul-medio px-2 py-3 text-center text-xs font-bold whitespace-nowrap text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
+}
+
+  /* quando o checkbox ao lado está marcado */
+  input:checked + .chip {
+    @apply fundo-degrade border-transparent text-white;
+  }
+
+  /* contorno para quem navega pelo teclado */
+  input:focus-visible + .chip {
+    @apply outline-2 outline-offset-2 outline-azul-escuro;
+  }
+}
+
+/*
+   Utilitários personalizados da identidade visual.
+   Funcionam como classes do Tailwind e aceitam modificadores (hover:, md:...).
+*/
+
+/* Texto em degradê azul → vinho (títulos das seções) */
+@utility texto-degrade {
+    background-image: linear-gradient(90deg, var(--color-azul-principal), var(--color-vinho-principal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Fundo em degradê azul escuro → vinho (botões, cabeçalho e rodapé) */
+@utility fundo-degrade {
+    background-image: linear-gradient(90deg, var(--color-azul-escuro), var(--color-vinho-principal));
+}
+
+/*tema escuro*/
+@utility fundo-degrade-dark {
+    background-image: linear-gradient(90deg, var(--color-azul-medio), var(--color-rosa-medio));
+}
+
+[data-theme="dark"]{
+    --fundo-escuro: #161D2A;
+    --borda-tema-escuro: #558BEF; 
+    --color-texto-tema-escuro: #B8B8B8;
+    --titulo-tema-escuro: #FFFFFF;
+    --titulo-azul-tema-escuro: #558BEF;
+}
+
+html[data-theme="dark"] .pagina-formulario,
+html[data-theme="dark"] .pagina-formulario :is(main, main > section:has(form)) {
+    background-color: #090d16;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(h1, h2, h3, p, label, legend, span) {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+    border-color: #3b82f6;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .pagina-formulario main .chip {
+    border-color: #3b82f6;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .pagina-formulario main :is(.text-azul-escuro, .text-slate-600, .text-slate-900, .text-texto-secundario, .text-gray-800) {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .pagina-formulario main .text-blue-600 {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .pagina-formulario main .bg-slate-100 {
+    background-color: #1e293b;
+}
+
+html[data-theme="dark"] .pagina-formulario main .fundo-degrade {
+    background-image: linear-gradient(90deg, #558bef, #ef59a0);
+}

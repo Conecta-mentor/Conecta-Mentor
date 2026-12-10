@@ -1,0 +1,80 @@
+/* Abas do perfil: o estado de destaque aparece somente ao passar o mouse. */
+.perfil-nav-link {
+  position: relative;
+  display: block;
+  padding: 0.75rem 0.75rem;
+  color: #1f2937;
+  font-family: "Montagu Slab", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.perfil-nav-link::after {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -1px;
+  left: 0.75rem;
+  height: 2px;
+  content: "";
+  background: #8a0d46;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.perfil-nav-link:hover {
+  color: #8a0d46;
+}
+
+.perfil-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 640px) {
+  .perfil-nav-link {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .perfil-nav-link::after {
+    right: 1.25rem;
+    left: 1.25rem;
+  }
+}
+
+body:has(#alternar-tema:checked) main {
+  background-color: #090d16;
+  color: #cbd5e1;
+}
+
+body:has(#alternar-tema:checked) main :is(h1, h2, h3, strong, .text-black) {
+  color: #f8fafc !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500) {
+  color: #cbd5e1 !important;
+}
+
+body:has(#alternar-tema:checked) main .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.bg-white, .bg-white\/95, .bg-pink-50, article) {
+  background-color: #111827 !important;
+}
+
+body:has(#alternar-tema:checked) main #avaliacoes > div.mt-8 {
+  background-color: #1e293b !important;
+}
+
+body:has(#alternar-tema:checked) main nav[aria-label="Navegação do perfil"] {
+  background-color: rgba(17, 24, 39, 0.95) !important;
+}
+
+body:has(#alternar-tema:checked) main :is(.border-gray-200, .border-gray-300, .border-gray-400) {
+  border-color: #334155;
+}

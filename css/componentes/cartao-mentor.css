@@ -1,0 +1,8 @@
+.cartao-mentor {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartao-mentor:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgb(4 52 78 / 0.25);
+}

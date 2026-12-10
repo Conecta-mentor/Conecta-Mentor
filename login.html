@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Mentor - Login</title>
+  <!-- Importação do Tailwind CSS via CDN -->
+    <link href="./output.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
+    </style>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+</head>
+<body class="pagina-formulario flex min-h-screen flex-col">
+
+  <main class="relative w-full grid min-h-screen md:grid-cols-[41%_1fr] flex-auto">
+    <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
+      <button type="button" id="alternar-tema" aria-label="Ativar tema escuro" aria-pressed="false"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11">
+        <i id="icone-tema" class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+    </header>
+    
+    <!-- Painel do Formulário -->
+    <section class="flex flex-col items-center dark:--fundo-escuro flex flex-col justify-center items-center p-18 sm:p-10 bg-white" aria-labelledby="login-title">
+      <div class="w-full max-w-md space-y-25">
+        
+        <h1 id="login-title" class="--texto-titulo dark:--titulo-escuro text-2xl font-semibold justify-items-center">Login</h1>
+
+        <!-- Seletor de Perfil (Role Switcher) -->
+        <div class="grid grid-cols-2 gap-12 p-1 bg-slate-100 rounded-xl" aria-label="Escolha o seu perfil">
+          <button
+            id="btn-role-mentorado"
+            type="button"
+            aria-pressed="true"
+            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border fundo-degrade dark:--fundo-degrade-dark text-white shadow-sm"
+          >
+            Mentorado
+          </button>
+          <button
+            id="btn-role-mentor"
+            type="button"
+            aria-pressed="false"
+            class="py-2.5 text-sm font-semibold rounded-2xl transition-all border text-slate-600 hover:text-slate-900"
+          >
+            Mentor
+          </button>
+        </div>
+
+        <!-- Formulário -->
+        <form id="login-form" class="space-y-10 dark:--fundo-escuro" novalidate>
+          
+          <!-- Campo E-mail -->
+          <label class="block">
+            <span class="sr-only">E-mail</span>
+            <input
+              id="input-email"
+              type="email"
+              placeholder="E-mail"
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 dark:--borda-tema-escuro dark:focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+            />
+          </label>
+
+          <!-- Campo Senha + Esqueci a senha -->
+          <div class="space-y-6">
+            <label class="relative flex items-center">
+              <span class="sr-only">Senha</span>
+              <input
+                id="input-password"
+                type="password"
+                placeholder="Senha"
+                autocomplete="current-password"
+                class="w-full px-4 py-3 pr-12 rounded-2xl border border-slate-300 dark:--borda-tema-escuro dark:focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+              />
+              <button
+                id="btn-toggle-password"
+                type="button"
+                aria-label="Mostrar senha"
+                aria-pressed="false"
+                class="absolute right-3 p-1 opacity-60 hover:opacity-100 transition-opacity focus:outline-none"
+              >
+              </button>
+            </label> 
+
+          </div>
+
+                    <!-- Ações Principais -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button
+              id="btn-submit"
+              type="submit"
+              class="flex-1 py-3 px-4 fundo-degrade dark:--fundo-degrade-dark hover:bg-blue-700 text-white font-semibold rounded-2xl transition shadow-sm cursor-pointer"
+            >
+              Entrar
+            </button>
+          </div>
+
+          <div class="flex justify-left">
+            <button
+              id="btn-forgot-password"
+              type="button"
+              class="text-sm font-medium text-blue-600 dark:--titulo-azul-tema-escuro hover:underline focus:outline-none"
+            >
+              Esqueceu sua senha?
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button
+              id="btn-submit"
+              type="button"
+              class="flex-1 py-3 px-4 hover:bg-blue-700 border border-blue-600 dark:--borda-tema-escuro font-semibold rounded-2xl transition shadow-sm cursor-pointer"
+              onclick="window.location.href='cadastro.html'"
+            >
+              Criar uma conta
+            </button>
+          </div>
+
+
+
+          <!-- Mensagem de Feedback -->
+          <p
+            id="feedback-message"
+            role="status"
+            aria-live="polite"
+            class="min-h-[1rem] text-sm font-medium text-center text-blue-700"
+          ></p>
+        </form>
+
+        <!-- Login Social -->
+        <div class="flex justify-center items-center gap-4">
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://github.com/login'"
+            >
+              <img src="assets\fluent-mdl2_git-hub-logo.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://accounts.google.com/signin/v2/identifier'"
+            >
+              <img src="assets\akar-icons_google-fill.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+
+            <button
+              type="button"
+              class="social-btn p-2 rounded-full hover:bg-slate-100 transition transform hover:scale-105"
+              onclick="window.location.href='https://www.linkedin.com/login'"
+            >
+              <img src="assets\akar-icons_linkedin-fill.svg" alt="" width="44" height="44" class="w-11 h-11" />
+            </button>
+            
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Painel Lateral da Marca -->
+    <aside class="hidden md:flex flex-col items-center justify-center overflow-hidden w-full fundo-degrade dark:--fundo-degrade-dark" aria-label="Conecta Mentor">
+      <img src="assets\imagens\Logo branca.png"
+        alt="Conecta Mentor — conectando experiência e futuro"
+        width="630"
+        height="373"
+        class="max-w-md mb-16 w-70"
+      />
+      <blockquote class="max-w-lg item-center text-lg  --font-texto text-white italic text-center px-10 sm:px-20 md:px-10 lg:px-20">
+        "O sucesso é a soma da preparação, oportunidade e ação. Planejamento e execução caminham juntos para resultados concretos"
+      </blockquote>
+    </aside>
+
+  </main>
+  <!-- Lógica em JavaScript -->
+  <script src="js\componentes\login.js"></script>
+  <script src="js/tema-escuro.js"></script>
+</body>
+</html>
