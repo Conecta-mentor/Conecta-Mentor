@@ -136,6 +136,13 @@
         botao.setAttribute("aria-pressed", "true");
       });
     });
+    // Pré-seleciona o perfil indicado pelos links da página inicial.
+    const perfilInicial = new URLSearchParams(window.location.search).get("perfil");
+    if (perfilInicial === "mentor" && botoes[1]) {
+      botoes[1].click();
+    } else if (perfilInicial === "mentorado" && botoes[0]) {
+      botoes[0].click();
+    }
   </script>
 </body>
 

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Mentores | Conecta Mentor</title>
+  <script src="js/tema-escuro.js"></script>
   <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +17,9 @@
 <body>
 
   <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
-
+  <script>
+    document.getElementById("alternar-tema").checked = document.documentElement.dataset.theme === "dark";
+  </script>
   <!-- Cabeçalho principal com navegação e controles de conta -->
   <header class="cabecalho-principal">
     <nav class="barra-navegacao" aria-label="Navegação principal">
@@ -26,9 +29,9 @@
 
       <ul class="lista-links-navegacao">
         <li><a href="catalogo-de-mentores.html">Encontrar mentores</a></li>
-        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="index.html#como-comecar">Como funciona</a></li>
         <li><a href="index.html#planos">Planos</a></li>
-        <li><a href="index.html#seja-mentor">Seja mentor</a></li>
+        <li><a href="Cadastro.html?perfil=mentor">Seja mentor</a></li>
       </ul>
 
       <div class="acoes-cabecalho">
@@ -39,8 +42,8 @@
           <span class="rotulo-tema">Tema</span>
         </label>
 
-        <a href="#minhas-mentorias" class="botao-cabecalho-secundario">Minhas mentorias</a>
-        <a href="#minha-conta" class="botao-cabecalho-primario">Minha conta ▾</a>
+        <a href="perfil-aluno.html#mentorias-agendadas" class="botao-cabecalho-secundario">Minhas mentorias</a>
+        <a href="login.html" class="botao-cabecalho-primario">Login</a>
       </div>
     </nav>
   </header>
