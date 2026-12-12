@@ -5,35 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conecta Mentor</title>
 
-  <link href="./output.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
 
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
-  </style>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
+    </style>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-</head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
   <body class="pagina-formulario">
-  <main class="relative grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
-    <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
-      <button type="button" id="alternar-tema" aria-label="Ativar tema escuro" aria-pressed="false"
-        class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11">
-        <i id="icone-tema" class="fa-solid fa-moon" aria-hidden="true"></i>
-      </button>
-    </header>
-    <!-- LADO ESQUERDO -->
-    <section
-      class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade">
-      <div class="w-full max-w-sm">
-        <img src="./assets/imagens/Logo branca.png" alt="Conecta Mentor" class="mb-28 w-70" />
+    <main
+      class="relative grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]"
+    >
+      <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
+        <button
+          type="button"
+          id="alternar-tema"
+          aria-label="Ativar tema escuro"
+          aria-pressed="false"
+          class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11"
+        >
+          <i id="icone-tema" class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </header>
+      <!-- LADO ESQUERDO -->
+      <section
+        class="hidden md:flex flex-col items-center justify-center overflow-hidden px-12 text-white font-titulo fundo-degrade"
+      >
+        <div class="w-full max-w-sm">
+          <img
+            src="./assets/imagens/Logo branca.png"
+            alt="Conecta Mentor"
+            class="mb-28 w-70"
+          />
 
-        <p class="max-w-sm text-[20px] font-bold leading-snug font-titulo">
-          Eu não te dou respostas prontas: eu caminho ao seu lado para você
-          destravar o seu próximo nível.
-        </p>
-      </div>
-    </section>
+          <p class="max-w-sm text-[20px] font-bold leading-snug font-titulo">
+            Eu não te dou respostas prontas: eu caminho ao seu lado para você
+            destravar o seu próximo nível.
+          </p>
+        </div>
+      </section>
 
       <!-- LADO DIREITO -->
       <section class="flex justify-center overflow-y-auto px-6 py-4">
@@ -92,38 +110,76 @@
 
           <fieldset>
             <legend class="mb-2 text-sm">Temas que você mentora.</legend>
-            <div class="flex flex-wrap gap-2">
-              <label>
-                <input type="checkbox" name="temas" value="carreira" class="sr-only" />
-                <span class="chip">Carreira</span>
-              </label>
-              <label>
-                <input type="checkbox" name="temas" value="lideranca" class="sr-only" />
-                <span class="chip">Liderança</span>
-              </label>
-              <label>
-                <input type="checkbox" name="temas" value="tecnologia" class="sr-only" />
-                <span class="chip">Tecnologia</span>
-              </label>
-              <label>
-                <input type="checkbox" name="temas" value="transicao-de-carreira" class="sr-only" />
-                <span class="chip">Transição de Carreira</span>
-              </label>
-            </div>
 
-            <div class="flex flex-wrap gap-x-6 gap-y-4">
-              <label>
-                <input type="checkbox" name="temas" value="negocios" class="sr-only" />
-                <span class="chip">Negócios</span>
-              </label>
-              <label>
-                <input type="checkbox" name="temas" value="financas" class="sr-only" />
-                <span class="chip">Finanças</span>
-              </label>
-              <label>
-                <input type="checkbox" name="temas" value="design" class="sr-only" />
-                <span class="chip">Design</span>
-              </label>
+            <div class="flex flex-col gap-y-4">
+              <div class="flex flex-wrap gap-x-6 gap-y-4">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="carreira"
+                    class="sr-only"
+                  />
+                  <span class="chip">Carreira</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="lideranca"
+                    class="sr-only"
+                  />
+                  <span class="chip">Liderança</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="tecnologia"
+                    class="sr-only"
+                  />
+                  <span class="chip">Tecnologia</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="transicao-de-carreira"
+                    class="sr-only"
+                  />
+                  <span class="chip">Transição de Carreira</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-x-6 gap-y-4">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="negocios"
+                    class="sr-only"
+                  />
+                  <span class="chip">Negócios</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="financas"
+                    class="sr-only"
+                  />
+                  <span class="chip">Finanças</span>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="temas"
+                    value="design"
+                    class="sr-only"
+                  />
+                  <span class="chip">Design</span>
+                </label>
+              </div>
             </div>
           </fieldset>
 
@@ -146,18 +202,23 @@
             </select>
           </div>
 
-        <div class="flex justify end gap-75">
-          <a href="Cadastro.html"
-            class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio text-sm text-azul-escuro">Voltar</a>
+          <div class="flex justify end gap-75">
+            <a
+              href="Cadastro.html"
+              class="flex h-11 w-40 items-center justify-center rounded-full border border-azul-medio text-sm text-azul-escuro"
+              >Voltar</a
+            >
 
-          <button type="submit" class="fundo-degrade h-11 w-48 rounded-full text-sm text-white font-texto">
-            Concluir cadastro
-          </button>
-        </div>
-      </form>
-    </section>
-  </main>
-  <script src="js/tema-escuro.js"></script>
-</body>
-
+            <button
+              type="submit"
+              class="fundo-degrade h-11 w-48 rounded-full text-sm text-white font-texto"
+            >
+              Concluir cadastro
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="js/tema-escuro.js"></script>
+  </body>
 </html>

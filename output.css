@@ -1,8 +1,6 @@
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
-/* A ordem das camadas é do Tailwind; properties é completada no final. */
 @layer properties;
 @layer theme, base, components, utilities;
-/* Tema claro padrão: cores, fontes, espaçamentos e valores globais. */
 @layer theme {
   :root, :host {
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
@@ -89,7 +87,6 @@
     --font-texto: "Inter", system-ui, sans-serif;
   }
 }
-/* Base do Tailwind: normalização dos elementos HTML. */
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     box-sizing: border-box;
@@ -238,9 +235,7 @@
     display: none !important;
   }
 }
-/* Utilitários Tailwind: layout, espaçamento, cores, texto e efeitos. */
 @layer utilities {
-  /* Acessibilidade e posicionamento. */
   .pointer-events-none {
     pointer-events: none;
   }
@@ -300,7 +295,6 @@
   .-mt-6 {
     margin-top: calc(var(--spacing) * -6);
   }
-  /* Margens. */
   .mt-1 {
     margin-top: var(--spacing);
   }
@@ -355,7 +349,6 @@
   .ml-3 {
     margin-left: calc(var(--spacing) * 3);
   }
-  /* Exibição dos elementos. */
   .block {
     display: block;
   }
@@ -371,7 +364,6 @@
   .inline-flex {
     display: inline-flex;
   }
-  /* Dimensões. */
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
@@ -526,7 +518,6 @@
   .min-w-0 {
     min-width: 0px;
   }
-  /* Flexbox e grade. */
   .flex-1 {
     flex: 1;
   }
@@ -644,7 +635,6 @@
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
   }
-  /* Rolagem e transbordamento. */
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -662,7 +652,6 @@
   .scroll-smooth {
     scroll-behavior: smooth;
   }
-  /* Cantos arredondados. */
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
@@ -678,7 +667,6 @@
   .rounded-xl {
     border-radius: var(--radius-xl);
   }
-  /* Bordas e cores de borda. */
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -744,7 +732,6 @@
       border-color: color-mix(in oklab, var(--color-vinho-principal) 60%, transparent);
     }
   }
-  /* Cores de fundo e degradês. */
   .bg-\[\#b9cdf8\] {
     background-color: #b9cdf8;
   }
@@ -856,7 +843,6 @@
   .object-cover {
     object-fit: cover;
   }
-  /* Espaçamento interno. */
   .p-1 {
     padding: var(--spacing);
   }
@@ -959,7 +945,6 @@
   .pl-3 {
     padding-left: calc(var(--spacing) * 3);
   }
-  /* Alinhamento, fontes e tamanhos do texto. */
   .text-center {
     text-align: center;
   }
@@ -1040,7 +1025,6 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
-  /* Cores do texto. */
   .text-\[\#0f172a\] {
     color: #0f172a;
   }
@@ -1098,7 +1082,6 @@
   .text-yellow-500 {
     color: var(--color-yellow-500);
   }
-  /* Ênfase e aparência visual. */
   .italic {
     font-style: italic;
   }
@@ -1132,7 +1115,6 @@
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
-  /* Transições e estados de interação. */
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -1259,7 +1241,6 @@
       transition-property: none;
     }
   }
-  /* Variações responsivas: sm, md, lg e xl. */
   @media (width >= 40rem) {
     .sm\:top-4 {
       top: calc(var(--spacing) * 4);
@@ -1543,7 +1524,6 @@
       white-space: nowrap;
     }
   }
-  /* Tema escuro: variações das classes dark:. */
   .dark\:border-\[\#3b82f6\]:where([data-theme=dark], [data-theme=dark] *) {
     border-color: #3b82f6;
   }
@@ -1587,7 +1567,6 @@
     padding-block: calc(var(--spacing) * 2);
   }
 }
-/* Estilos base personalizados do projeto. */
 @layer base {
   body {
     font-family: var(--font-texto);
@@ -1597,7 +1576,6 @@
     font-size: clamp(13px, 2.1vh, 18px);
   }
 }
-/* Componente personalizado: chips de seleção. */
 @layer components {
   .chip {
     display: block;
@@ -1637,7 +1615,6 @@
     outline-color: var(--color-azul-escuro);
   }
 }
-/* Tema escuro: variáveis de cores. */
 [data-theme="dark"] {
   --fundo-escuro: #161D2A;
   --borda-tema-escuro: #558BEF;
@@ -1645,7 +1622,6 @@
   --titulo-tema-escuro: #FFFFFF;
   --titulo-azul-tema-escuro: #558BEF;
 }
-/* Tema escuro: fundos, textos e campos dos formulários. */
 html[data-theme="dark"] .pagina-formulario, html[data-theme="dark"] .pagina-formulario :is(main, main > section:has(form)) {
   background-color: #090d16;
   color: #f8fafc;
@@ -1666,6 +1642,14 @@ html[data-theme="dark"] .pagina-formulario main .chip {
   border-color: #3b82f6;
   color: #cbd5e1;
 }
+html[data-theme="dark"] .pagina-formulario main input:checked + .chip {
+  background-image: linear-gradient(90deg, #558bef, #ef59a0);
+  border-color: transparent;
+  color: #ffffff;
+}
+html[data-theme="dark"] .pagina-formulario main input:focus-visible + .chip {
+  outline-color: #60a5fa;
+}
 html[data-theme="dark"] .pagina-formulario main :is(.text-azul-escuro, .text-slate-600, .text-slate-900, .text-texto-secundario, .text-gray-800) {
   color: #cbd5e1;
 }
@@ -1678,7 +1662,6 @@ html[data-theme="dark"] .pagina-formulario main .bg-slate-100 {
 html[data-theme="dark"] .pagina-formulario main .fundo-degrade {
   background-image: linear-gradient(90deg, #558bef, #ef59a0);
 }
-/* Propriedades registradas para efeitos e transições do Tailwind. */
 @property --tw-rotate-x {
   syntax: "*";
   inherits: false;
@@ -1899,7 +1882,6 @@ html[data-theme="dark"] .pagina-formulario main .fundo-degrade {
   inherits: false;
   initial-value: 1;
 }
-/* Valores de suporte usados pelos utilitários Tailwind. */
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {

@@ -69,9 +69,9 @@
 
 /* Suzane */
 @layer components {
- .chip {
-  @apply block min-w-28 cursor-pointer rounded-full border border-azul-medio px-2 py-3 text-center text-xs font-bold whitespace-nowrap text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
-}
+  .chip {
+    @apply block min-w-28 cursor-pointer rounded-full border border-azul-medio px-2 py-3 text-center text-xs font-bold whitespace-nowrap text-azul-escuro transition-colors duration-300 motion-reduce:transition-none;
+  }
 
   /* quando o checkbox ao lado está marcado */
   input:checked + .chip {
@@ -139,6 +139,18 @@ html[data-theme="dark"] .pagina-formulario main select option {
 html[data-theme="dark"] .pagina-formulario main .chip {
     border-color: #3b82f6;
     color: #cbd5e1;
+}
+
+/* chip marcado no tema escuro: degradê claro e texto branco */
+html[data-theme="dark"] .pagina-formulario main input:checked + .chip {
+    background-image: linear-gradient(90deg, #558bef, #ef59a0);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+/* contorno de foco visível no fundo escuro */
+html[data-theme="dark"] .pagina-formulario main input:focus-visible + .chip {
+    outline-color: #60a5fa;
 }
 
 html[data-theme="dark"] .pagina-formulario main :is(.text-azul-escuro, .text-slate-600, .text-slate-900, .text-texto-secundario, .text-gray-800) {
