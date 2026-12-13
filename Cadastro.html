@@ -7,6 +7,7 @@
   <title>Conecta Mentor</title>
 
   <link href="./output.css" rel="stylesheet" />
+   <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
 
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:opsz,wght@16..144,100..700&display=swap");
@@ -18,7 +19,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 
-<body class="bg-white text-[#0f172a] transition-colors duration-300 dark:bg-[#090d16] dark:text-[#f8fafc]">
+<body
+  class="pagina-formulario bg-white text-[#0f172a] transition-colors duration-300 dark:bg-[#090d16] dark:text-[#f8fafc]">
   <main class="grid h-dvh grid-rows-1 overflow-hidden md:grid-cols-[41%_1fr]">
     <!-- LADO ESQUERDO (some no celular) -->
     <section
@@ -43,7 +45,8 @@
     </section>
 
     <!-- LADO DIREITO -->
-    <section class="relative flex justify-center overflow-y-auto bg-white px-6 py-4 transition-colors duration-300 dark:bg-[#090d16]">
+    <section
+      class="relative flex justify-center overflow-y-auto bg-white px-6 py-4 transition-colors duration-300 dark:bg-[#090d16]">
       <header class="absolute right-3 top-3 z-10 sm:right-6 sm:top-4">
         <button type="button" id="alternar-tema" aria-label="Ativar tema escuro" aria-pressed="false"
           class="inline-flex size-10 items-center justify-center rounded-full border border-azul-medio bg-white/90 text-[20px] text-azul-escuro shadow-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#111827] dark:text-[#f8fafc] dark:hover:bg-[#1e293b] dark:focus-visible:outline-[#60a5fa] sm:size-11">
@@ -83,18 +86,19 @@
 
         <div>
           <label for="email" class="mb-1 block text-sm font-bold">Email:</label>
-          <input type="email" id="email"
+          <input type="email" id="email" name="email" required autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+            title="Digite um e-mail válido, como nome@exemplo.com"
             class="h-[clamp(2.75rem,6.5vh,3.5rem)] w-full rounded-2xl border border-azul-medio px-4 font-texto focus-visible:outline-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#0f172a] dark:text-[#f8fafc] dark:focus-visible:outline-[#60a5fa]" />
         </div>
 
         <div>
           <label for="senha" class="mb-1 block text-sm font-bold">Senha:</label>
-          <input type="password" id="senha"
+          <input type="password" id="senha" required minlength="8"
             class="h-[clamp(2.75rem,6.5vh,3.5rem)] w-full rounded-2xl border border-azul-medio px-4 font-texto focus-visible:outline-2 focus-visible:outline-azul-escuro dark:border-[#3b82f6] dark:bg-[#0f172a] dark:text-[#f8fafc] dark:focus-visible:outline-[#60a5fa]" />
         </div>
 
         <div class="flex items-center gap-2 text-sm font-bold">
-          <input type="checkbox" id="termos" class="size-6" />
+          <input type="checkbox" id="termos" required class="size-6" />
           <label for="termos">Li e aceito os termos...</label>
         </div>
 
@@ -143,6 +147,21 @@
     } else if (perfilInicial === "mentorado" && botoes[0]) {
       botoes[0].click();
     }
+
+    // Continuar leva para o formulário certo
+    const formulario = document.querySelector("form");
+
+    formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault(); // (1)
+
+      const ehMentor = botoes[1].getAttribute("aria-pressed") === "true"; // (2)
+
+      if (ehMentor) {
+        window.location.href = "Formulario mentor.html"; // (3)
+      } else {
+        window.location.href = "Formulario mentorado.html"; // (4)
+      }
+    });
   </script>
 </body>
 
