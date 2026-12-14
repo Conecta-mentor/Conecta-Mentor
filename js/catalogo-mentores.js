@@ -14,4 +14,24 @@
       alternarFavorito(botao);
     });
   });
+
+  const botoesCategoria = document.querySelectorAll('.pilula-categoria');
+  const cartoesMentores = document.querySelectorAll('.grade-mentores > li');
+
+  botoesCategoria.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      const categoria = botao.textContent.trim();
+
+      botoesCategoria.forEach(function (item) {
+        const selecionado = item === botao;
+        item.classList.toggle('ativa', selecionado);
+        item.setAttribute('aria-pressed', String(selecionado));
+      });
+
+      cartoesMentores.forEach(function (cartao) {
+        const area = cartao.querySelector('.etiqueta-area').textContent.trim();
+        cartao.hidden = categoria !== 'Todas as áreas' && area !== categoria;
+      });
+    });
+  });
 })();

@@ -12,11 +12,11 @@
   --cor-primaria-clara: #2563eb;
   --cor-destaque-vinho: #7e1946;
   --cor-destaque-magenta: #a21caf;
-  --cor-gradiente-plus: linear-gradient(145deg, #2b1448 0%, #6b1546 58%, #8f1d54 100%);
+  --cor-gradiente-plus: linear-gradient(90deg, #0f2c76, #760f3d);
 
   /* Cabeçalho e Hero */
-  --cor-barra-topo: linear-gradient(90deg, #171c54 0%, #43205f 48%, #7c164d 78%, #941758 100%);
-  --cor-gradiente-rodape: linear-gradient(90deg, #13275b 0%, #33245f 48%, #85174f 78%, #ac1b62 100%);
+  --cor-barra-topo: linear-gradient(90deg, #0f2c76, #760f3d);
+  --cor-gradiente-rodape: linear-gradient(90deg, #0f2c76, #760f3d);
   --cor-fundo-hero: linear-gradient(180deg, #eff4ff 0%, #f7f8fc 100%);
   --cor-borda-hero: #dbe4f8;
 
@@ -70,10 +70,10 @@
   --cor-primaria-clara: #60a5fa;
   --cor-destaque-vinho: #be185d;
   --cor-destaque-magenta: #db2777;
-  --cor-gradiente-plus: linear-gradient(145deg, #1d2659 0%, #681856 58%, #9d175b 100%);
+  --cor-gradiente-plus: linear-gradient(90deg, #558bef, #ef59a0);
 
-  --cor-barra-topo: linear-gradient(90deg, #102a63 0%, #162b66 68%, #3e255f 100%);
-  --cor-gradiente-rodape: linear-gradient(90deg, #102a63 0%, #25235d 52%, #7a1b51 100%);
+  --cor-barra-topo: linear-gradient(90deg, #558bef, #ef59a0);
+  --cor-gradiente-rodape: linear-gradient(90deg, #558bef, #ef59a0);
   --cor-fundo-hero: linear-gradient(180deg, #0d1d42 0%, #090d16 100%);
   --cor-borda-hero: #1e293b;
 
@@ -134,6 +134,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.titulo-hero,
+.titulo-catalogo,
+.titulo-como-funciona,
+.titulo-planos {
+  font-family: 'Montagu Slab', Georgia, serif;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -191,7 +198,7 @@ select:focus-visible {
 }
 
 /* CABEÇALHO PRINCIPAL E NAVEGAÇÃO */
-.cabecalho-principal {
+.pagina-catalogo .cabecalho-principal {
   background: var(--cor-barra-topo);
   color: var(--cor-texto-inverso);
   position: sticky;
@@ -479,8 +486,10 @@ body:has(#alternar-tema:checked) .titulo-hero {
   display: inline-block;
   padding: 0.38rem 0.95rem;
   border-radius: var(--raio-pilula);
+  font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
+  cursor: pointer;
   background-color: var(--cor-superficie-cartao);
   border: 1px solid var(--cor-borda);
   color: var(--cor-texto-secundario);
@@ -1171,7 +1180,7 @@ body:has(#alternar-tema:checked) .titulo-planos {
 }
 
 /* RODAPÉ PRINCIPAL */
-.rodape-principal {
+.pagina-catalogo .rodape-principal {
   background: var(--cor-gradiente-rodape);
   color: var(--cor-texto-inverso);
   padding: 2rem 1.5rem;
