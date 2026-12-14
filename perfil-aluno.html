@@ -22,14 +22,14 @@
       <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
       <ul class="lista-links-navegacao">
         <li><a href="catalogo-de-mentores.html">Encontrar mentores</a></li>
-        <li><a href="index.html#como-comecar">Como funciona</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
         <li><a href="index.html#planos">Planos</a></li>
         <li><a href="Cadastro.html?perfil=mentor">Seja mentor</a></li>
       </ul>
       <div class="acoes-cabecalho">
         <label for="alternar-tema" class="botao-tema"><i class="fa-solid fa-sun icone-sol" aria-hidden="true"></i><i class="fa-solid fa-moon icone-lua" aria-hidden="true"></i><span class="rotulo-tema">Tema</span></label>
         <a href="#mentorias-agendadas" class="botao-cabecalho-secundario">Minhas mentorias</a>
-        <a href="#perfil-aluno" class="botao-cabecalho-primario">Minha conta ▾</a>
+        <a href="login.html" class="botao-cabecalho-primario">Login</a>
       </div>
     </nav>
   </header>
@@ -41,11 +41,10 @@
 
   <main id="perfil-aluno" class="conteudo-perfil-aluno">
     <section class="cabeca-perfil" aria-labelledby="titulo-perfil">
-      <div class="avatar-aluno" aria-label="Foto do perfil ainda não adicionada">Foto</div>
+      <img class="avatar-aluno" src="assets/imagens/mariana_mendes-conectamentor.png" alt="Foto de perfil de Mariana Mendes">
       <div>
         <p class="sobretitulo-perfil">Meu perfil</p>
-        <h1 id="titulo-perfil">Mariana Alves</h1>
-        <p>Complete suas informações para receber sugestões de mentorias mais relevantes.</p>
+        <h1 id="titulo-perfil">Mariana Mendes</h1>
       </div>
     </section>
 
@@ -74,8 +73,11 @@
 
         <div class="campo-formulario">
           <span>Currículo</span>
-          <label class="area-upload" for="curriculo"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i><strong>PDF com até 5 MB</strong><em>Escolher arquivo</em></label>
-          <input id="curriculo" name="curriculo" type="file" accept="application/pdf" hidden>
+          <div class="arquivo-curriculo" aria-label="Currículo enviado: curriculo-mariana-alves.pdf">
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+            <div><strong>curriculo-mariana-alves.pdf</strong><small>PDF · 1,8 MB</small></div>
+            <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Enviado</span>
+          </div>
         </div>
 
         <fieldset>
@@ -90,7 +92,7 @@
           </div>
         </fieldset>
 
-        <label class="campo-formulario" for="objetivo"><span>Seu objetivo</span><textarea id="objetivo" name="objetivo" rows="4" placeholder="Ex.: Conseguir meu primeiro emprego"></textarea></label>
+        <label class="campo-formulario" for="objetivo"><span>Seu objetivo</span><textarea id="objetivo" name="objetivo" rows="4" placeholder="Ex.: Conseguir meu primeiro emprego">Quero conquistar meu primeiro emprego na área de tecnologia e desenvolver experiência prática.</textarea></label>
         <div class="acoes-formulario"><button type="reset" class="botao-descartar">Descartar</button><button type="submit" class="botao-confirmar">Confirmar</button></div>
       </form>
     </section>
@@ -143,9 +145,61 @@
       }, 4000);
     }
 
-    document.getElementById('formulario-perfil').addEventListener('submit', function (evento) {
+    const formularioPerfil = document.getElementById('formulario-perfil');
+    const chavePerfilAluno = 'conectaMentor.perfilAluno';
+
+    function valoresMarcados(nome) {
+      return Array.from(document.querySelectorAll(`input[name="${nome}"]:checked`)).map((campo) => campo.value);
+    }
+
+    function lerPerfilSalvo() {
+      try {
+        return JSON.parse(localStorage.getItem(chavePerfilAluno));
+      } catch (erro) {
+        return null;
+      }
+    }
+
+    function aplicarPerfilSalvo(perfil) {
+      if (!perfil) return;
+
+      const camposSalvos = { interesse: 'interesses', desenvolver: 'desenvolvimentos' };
+      Object.entries(camposSalvos).forEach(([nome, chave]) => {
+        const valores = perfil[chave] || [];
+        document.querySelectorAll(`input[name="${nome}"]`).forEach((campo) => {
+          campo.checked = valores.includes(campo.value);
+        });
+      });
+
+      if (typeof perfil.objetivo === 'string') document.getElementById('objetivo').value = perfil.objetivo;
+      if (typeof perfil.linkedin === 'string') document.getElementById('linkedin').value = perfil.linkedin;
+    }
+
+    function salvarPerfil() {
+      const perfil = {
+        interesses: valoresMarcados('interesse'),
+        desenvolvimentos: valoresMarcados('desenvolver'),
+        objetivo: document.getElementById('objetivo').value.trim(),
+        linkedin: document.getElementById('linkedin').value.trim()
+      };
+
+      try {
+        localStorage.setItem(chavePerfilAluno, JSON.stringify(perfil));
+      } catch (erro) {
+        // O restante do formulário continua funcionando mesmo se o navegador bloquear o armazenamento local.
+      }
+    }
+
+    aplicarPerfilSalvo(lerPerfilSalvo());
+
+    formularioPerfil.addEventListener('submit', function (evento) {
       evento.preventDefault();
+      salvarPerfil();
       mostrarAlerta();
+    });
+
+    formularioPerfil.addEventListener('reset', function () {
+      window.setTimeout(() => aplicarPerfilSalvo(lerPerfilSalvo()), 0);
     });
   </script>
 </body>
