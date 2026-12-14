@@ -523,6 +523,10 @@ body:has(#alternar-tema:checked).perfil-aluno {
   --aluno-fundo: #090d16;
 }
 
+html[data-theme="dark"] body.pagina-perfil-mentor :is(.cabecalho-principal, .rodape-principal) {
+  background: linear-gradient(90deg, #558bef, #ef59a0);
+}
+
 .perfil-aluno:has(#alternar-tema:checked) .avatar-aluno {
   border-color: var(--aluno-rosa-claro);
 }
