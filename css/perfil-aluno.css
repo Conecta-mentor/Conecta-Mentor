@@ -1,5 +1,6 @@
 :root {
   --aluno-azul: #173889;
+  --aluno-azul-claro: #558bef;
   --aluno-vinho: #7e0b45;
   --aluno-texto: #182b55;
   --aluno-texto-suave: #64718e;
@@ -32,7 +33,7 @@
   justify-items: center;
   gap: 18px;
   text-align: center;
-  padding: 6px 0 36px;
+  padding: 4px 0 28px;
 }
 
 .avatar-aluno {
@@ -40,6 +41,7 @@
   place-items: center;
   width: clamp(160px, 19vw, 258px);
   aspect-ratio: 1;
+  object-fit: cover;
   color: #111;
   font-family: "Montagu Slab", serif;
   font-size: clamp(1.8rem, 3.5vw, 3.15rem);
@@ -118,7 +120,7 @@
 }
 
 .secao-perfil {
-  margin-top: 50px;
+  margin-top: 40px;
   scroll-margin-top: 100px;
 }
 
@@ -126,7 +128,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 26px;
+  margin: 0 0 20px;
   color: #111;
   font-family: "Montagu Slab", serif;
   font-size: clamp(1.4rem, 2.7vw, 2.05rem);
@@ -141,8 +143,8 @@
 
 .cartao-edicao {
   display: grid;
-  gap: 26px;
-  padding: clamp(20px, 3.2vw, 40px);
+  gap: 20px;
+  padding: clamp(18px, 2.5vw, 30px);
   background: #fff;
   border: 2px solid var(--aluno-azul);
   border-radius: 34px;
@@ -158,10 +160,10 @@
 .cartao-edicao legend,
 .campo-formulario > span {
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 13px;
   color: #161616;
   font-family: "Montagu Slab", serif;
-  font-size: clamp(1.18rem, 2.2vw, 1.62rem);
+  font-size: clamp(1.06rem, 1.9vw, 1.38rem);
   font-weight: 700;
 }
 
@@ -169,7 +171,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .lista-chips label {
@@ -186,10 +188,10 @@
 
 .lista-chips span {
   display: block;
-  padding: 9px 26px;
+  padding: 7px 21px;
   color: var(--aluno-azul);
   font-family: "Montagu Slab", serif;
-  font-size: clamp(.95rem, 1.8vw, 1.22rem);
+  font-size: clamp(.88rem, 1.55vw, 1.08rem);
   font-weight: 700;
   text-align: center;
   border: 1.5px solid var(--aluno-azul);
@@ -210,8 +212,8 @@
 .campo-formulario input,
 .campo-formulario textarea {
   width: 100%;
-  padding: 16px 20px;
-  color: #182b55;
+  padding: 13px 17px;
+  color: #f5f8fd;
   font: inherit;
   font-size: 1rem;
   background: #fff;
@@ -222,7 +224,7 @@
 
 .campo-formulario textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 100px;
 }
 
 .campo-formulario input:focus,
@@ -231,54 +233,61 @@
   box-shadow: 0 0 0 3px rgba(126, 11, 69, .14);
 }
 
-.area-upload {
-  display: flex;
-  flex-direction: column;
+.arquivo-curriculo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 190px;
-  padding: 24px;
-  color: #a4a4a4;
-  text-align: center;
-  cursor: pointer;
-  border: 1.5px dashed var(--aluno-azul);
-  border-radius: 22px;
-}
-
-.area-upload i {
+  gap: 14px;
+  padding: 16px 18px;
   color: var(--aluno-azul);
-  font-size: 2rem;
-}
-
-.area-upload strong {
-  font-family: "Montagu Slab", serif;
-  font-size: 1.25rem;
-}
-
-.area-upload em {
-  padding: 13px 36px;
-  color: var(--aluno-azul);
-  font-family: "Montagu Slab", serif;
-  font-size: 1.15rem;
-  font-style: normal;
-  font-weight: 700;
-  background: #fff;
+  background: #f7f9ff;
   border: 1.5px solid var(--aluno-azul);
   border-radius: 18px;
+}
+
+.arquivo-curriculo > i {
+  color: var(--aluno-azul);
+  font-size: 1.9rem;
+}
+
+.arquivo-curriculo strong,
+.arquivo-curriculo small {
+  display: block;
+}
+
+.arquivo-curriculo strong {
+  font-family: "Montagu Slab", serif;
+  font-size: 1rem;
+}
+
+.arquivo-curriculo small {
+  margin-top: 3px;
+  color: var(--aluno-texto-suave);
+  font-size: .85rem;
+}
+
+.arquivo-curriculo > span {
+  color: #166534;
+  font-size: .83rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arquivo-curriculo > span i {
+  color: #22c55e;
 }
 
 .acoes-formulario {
   display: flex;
   justify-content: center;
-  gap: 26px;
+  gap: 18px;
 }
 
 .acoes-formulario button {
-  min-width: 180px;
-  padding: 13px 25px;
+  min-width: 155px;
+  padding: 11px 22px;
   font-family: "Montagu Slab", serif;
-  font-size: 1.22rem;
+  font-size: 1.08rem;
   font-weight: 700;
   cursor: pointer;
   border-radius: 22px;
@@ -545,8 +554,16 @@ body:has(#alternar-tema:checked).perfil-aluno {
 .perfil-aluno:has(#alternar-tema:checked) .cartao-edicao,
 .perfil-aluno:has(#alternar-tema:checked) .campo-formulario input,
 .perfil-aluno:has(#alternar-tema:checked) .campo-formulario textarea,
-.perfil-aluno:has(#alternar-tema:checked) .area-upload {
+.perfil-aluno:has(#alternar-tema:checked) .arquivo-curriculo {
   border-color: #475569;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) .arquivo-curriculo {
+  background: #111827;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) .arquivo-curriculo strong {
+  color: #f8fafc;
 }
 
 .perfil-aluno:has(#alternar-tema:checked) .aba-perfil {
@@ -563,6 +580,30 @@ body:has(#alternar-tema:checked).perfil-aluno {
 
 .perfil-aluno:has(#alternar-tema:checked) .cartao-favorito footer {
   border-color: #334155;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) .botao-confirmar {
+  background: linear-gradient(100deg, var(--aluno-azul-claro), var(--aluno-rosa-claro));
+}
+
+.perfil-aluno:has(#alternar-tema:checked) label.campo-selecao {
+  color: #f8fafc;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) select.campo-selecao {
+  color: #f8fafc;
+  background: #111827;
+  border-color: #558bef;
+  color-scheme: dark;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) select.campo-selecao:focus-visible {
+  outline-color: #60a5fa;
+}
+
+.perfil-aluno:has(#alternar-tema:checked) select.campo-selecao option {
+  color: #f8fafc;
+  background: #111827;
 }
 
 @media (max-width: 800px) {
@@ -595,6 +636,14 @@ body:has(#alternar-tema:checked).perfil-aluno {
 }
 
 @media (max-width: 560px) {
+  .arquivo-curriculo {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .arquivo-curriculo > span {
+    grid-column: 2;
+  }
+
   .cabeca-perfil {
     padding-bottom: 35px;
   }

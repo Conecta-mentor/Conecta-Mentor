@@ -8,13 +8,13 @@
   <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css\componentes\catalogo-de-mentores.css">
   <link rel="stylesheet" href="css/componentes/cabecalho.css">
   <link rel="stylesheet" href="css/componentes/rodape.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<body>
+<body class="pagina-catalogo">
 
   <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
   <script>
@@ -113,13 +113,13 @@
       <!-- Lista de categorias rápidas -->
       <nav class="navegacao-categorias" aria-label="Filtrar por categoria">
         <ul class="lista-categorias">
-          <li><a href="#secao-mentores" class="pilula-categoria ativa">Todas as áreas</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Tecnologia</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Design</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Negócios</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Marketing</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Carreira</a></li>
-          <li><a href="#secao-mentores" class="pilula-categoria">Finanças</a></li>
+          <li><button type="button" class="pilula-categoria ativa" aria-pressed="true">Todas as áreas</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Tecnologia</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Design</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Negócios</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Marketing</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Carreira</button></li>
+          <li><button type="button" class="pilula-categoria" aria-pressed="false">Finanças</button></li>
         </ul>
       </nav>
     </section>
@@ -594,9 +594,11 @@
         </header>
 
         <ul class="beneficios-plano">
+          <li>✓ 1 mentoria de 60 minutos avulsa no mês.</li>
           <li>✓ 4 mentorias de 30 minutos por mês</li>
-          <li>✓ Acesso a mentores de  as áreas</li>
-          <li>✓ Remarcação gratuita com até 6h de antecedência</li>
+          <li>✓ Remarcação gratuita com até 6 horas de antecedência</li>
+          <li>✓ Acesso antecipado às agendas (48h antes de todo mundo)</li>
+          <li>✓ Prioridade máxima na fila de espera de mentores lotados</li>
         </ul>
 
         <footer class="rodape-plano">
