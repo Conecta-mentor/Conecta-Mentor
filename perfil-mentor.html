@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,7 +61,7 @@
       <form id="formulario-perfil" class="cartao-edicao">
         <fieldset>
           <legend>Temas de mentoria</legend>
-          <div class="lista-chips" aria-label="Áreas de interesse">
+          <div class="lista-chips dark:--borda-tema-escuro" aria-label="Áreas de interesse">
             <label><input type="checkbox" name="interesse" value="carreira" checked><span>Carreira</span></label>
             <label><input type="checkbox" name="interesse" value="tecnologia"><span>Liderança</span></label>
             <label><input type="checkbox" name="interesse" value="negocios"><span>Tecnologia</span></label>
@@ -73,7 +73,7 @@
         </fieldset>
 
         <div>
-          <label for="disponibilidade" class="mb-1 block text-sm font-titulo">Disponibilidade</label>
+          <label for="disponibilidade" class="mb-1 block text-sm font-titulo dark:--fundo-escuro">Disponibilidade</label>
           <select id="disponibilidade" name="disponibilidade" required
             class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro">
             <option value="" disabled selected>Selecione</option>
@@ -85,7 +85,7 @@
         </div>
 
                 <div>
-          <label for="tempo-mentoria" class="mb-1 block text-sm font-titulo">Tempo de mentoria</label>
+          <label for="tempo-mentoria" class="mb-1 block text-sm font-titulo dark:--fundo-escuro">Tempo de mentoria</label>
           <select id="tempo-mentoria" name="tempo-mentoria" required
             class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro">
             <option value="" disabled selected>Selecione</option>
