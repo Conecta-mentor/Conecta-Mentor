@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnTogglePassword = document.getElementById("btn-toggle-password");
   const btnForgotPassword = document.getElementById("btn-forgot-password");
   const btnSubmit = document.getElementById("btn-submit");
+  const btnCreateAccount = document.getElementById("btn-create-account");
   const btnSwitchMode = document.getElementById("btn-switch-mode");
   const feedbackEl = document.getElementById("feedback-message");
   const socialButtons = document.querySelectorAll(".social-btn");
@@ -92,20 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Envio do formulário
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    const email = inputEmail.value.trim();
-    const password = inputPassword.value.trim();
-
-    if (!email || !password) {
-      setFeedback("Preencha seu e-mail e sua senha.");
-      return;
-    }
-
-    setFeedback(
-      state.mode === "login"
-        ? `Bem-vindo, ${state.role}!`
-        : `Conta de ${state.role} pronta para ser criada.`,
-    );
+    window.location.href = "index.html";
   });
 
   // Event Listeners
@@ -115,6 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
     btnSwitchMode.addEventListener("click", switchMode);
   }
   btnTogglePassword.addEventListener("click", togglePasswordVisibility);
+  btnCreateAccount.addEventListener("click", () => {
+    window.location.href = "Cadastro.html";
+  });
 
   btnForgotPassword.addEventListener("click", () => {
     setFeedback("Enviaremos as instruções para o seu e-mail.");
