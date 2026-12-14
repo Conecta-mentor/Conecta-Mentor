@@ -1,7 +1,7 @@
 const mentoresDestaque = [
-    { id: 1, nome: 'XXXXX', cargo: 'CEO e Mentor', nota: 4.9, avaliacoes: 274, foto: './assets/imagens/avatar-mariana.jpg' },
-    { id: 2, nome: 'XXXXX', cargo: 'CEO e Mentor', nota: 4.9, avaliacoes: 274, foto: './assets/imagens/avatar-mariana.jpg' },
-    { id: 3, nome: 'XXXXX', cargo: 'CEO e Mentor', nota: 4.9, avaliacoes: 274, foto: './assets/imagens/avatar-mariana.jpg' },
+    { id: 'marcos-silva', nome: 'Marcos Silva', cargo: 'Diretor de Engenharia', nota: 5.0, sessoes: 92, foto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80', perfil: 'perfis-mentores/marcos-silva.html' },
+    { id: 'juliana-santos', nome: 'Juliana Santos', cargo: 'People & Liderança', nota: 5.0, sessoes: 79, foto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80', perfil: 'perfis-mentores/juliana-santos.html' },
+    { id: 'rafael-lima', nome: 'Rafael Lima', cargo: 'Tech Lead & Arquitetura', nota: 5.0, sessoes: 68, foto: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80', perfil: 'perfis-mentores/rafael-lima.html' },
 ];
 
 const depoimentos = [

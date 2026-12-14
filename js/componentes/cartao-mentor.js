@@ -29,11 +29,16 @@
     function criarCartaoMentor(mentor) {
         garantirFolhaDeEstilo('css/componentes/cartao-mentor.css');
 
-        const foto = mentor.foto
-            ? `<img src="${caminho(mentor.foto)}" alt="Foto de ${mentor.nome}" class="size-full object-cover">`
-            : avatarGenerico;
+        const detalheNota = mentor.sessoes != null
+            ? `${mentor.sessoes} sessões`
+            : `${mentor.avaliacoes ?? 0} avaliações`;
+        const destinoPerfil = mentor.perfil ? caminho(mentor.perfil) : caminho('catalogo-de-mentores.html');
+
 
         const cartao = document.createElement('article');
+    const foto = mentor.foto
+    ? `<img src="${mentor.foto}" alt="Foto de ${mentor.nome}" class="size-full object-cover">`
+    : avatarGenerico;
         cartao.className = 'cartao-mentor flex flex-col gap-4 rounded-xl border border-borda-suave bg-white p-5 shadow-md';
         cartao.innerHTML = `
             <div class="flex items-center gap-4">
@@ -46,12 +51,11 @@
                     <p class="mt-1 flex items-center gap-1 text-xs">
                         ${iconeEstrela}
                         <span class="font-semibold text-texto-principal">${mentor.nota.toFixed(1).replace('.', ',')}</span>
-                        <span class="ml-3 text-texto-secundario">(${mentor.avaliacoes} Avaliações)</span>
+                        <span class="ml-3 text-texto-secundario">(${detalheNota})</span>
                     </p>
                 </div>
             </div>
-            <!-- Link vazio: a página de perfil do mentor será criada pela equipe -->
-            <a href="" data-id-mentor="${mentor.id}"
+            <a href="${destinoPerfil}" data-id-mentor="${mentor.id}"
                class="botao-ver-perfil block rounded-lg border-2 border-vinho-principal py-2 text-center font-titulo text-sm text-vinho-principal transition hover:bg-vinho-principal hover:text-white">
                 Ver perfil
             </a>`;
