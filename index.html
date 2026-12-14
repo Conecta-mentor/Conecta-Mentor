@@ -28,6 +28,18 @@
   <link rel="stylesheet" href="css/componentes/cartao-mentor.css">
     <!-- Estilos somente da homepage: tema escuro e planos do catálogo. -->
     <style>
+        /* Cabeçalho e rodapé com as mesmas cores do catálogo, sem alterar CSS compartilhado. */
+        .pagina-inicial {
+            --cor-barra-topo-index: linear-gradient(90deg, #0f2c76, #760f3d);
+            --cor-gradiente-rodape-index: linear-gradient(90deg, #0f2c76, #760f3d);
+        }
+        html[data-theme="dark"] .pagina-inicial {
+            --cor-barra-topo-index: linear-gradient(90deg, #558bef, #ef59a0);
+            --cor-gradiente-rodape-index: linear-gradient(90deg, #558bef, #ef59a0);
+        }
+        .pagina-inicial .cabecalho-principal { background: var(--cor-barra-topo-index); }
+        .pagina-inicial .rodape-principal { background: var(--cor-gradiente-rodape-index); }
+
         /* A paleta base do tema escuro já existe no input.css original. */
         html[data-theme="dark"] body.pagina-inicial {
             background-color: var(--fundo-escuro, #161D2A);
@@ -117,162 +129,195 @@
             background-image: linear-gradient(90deg, var(--color-azul-medio), var(--color-rosa-medio));
         }
 
-        /* PLANOS: estrutura e cores reaproveitadas do CSS do catálogo,
-           mas restritas ao index para não mudar o CSS dos colegas. */
+        /* Paleta e fundo locais da index. O catálogo permanece intacto. */
         .pagina-inicial .area-planos-index {
-            --cor-superficie-cartao: #FFFFFF;
-            --cor-superficie-suave: #EEF2FF;
-            --cor-primaria: #163B8C;
-            --cor-destaque-vinho: #7E1946;
-            --cor-texto-principal: #0F172A;
+            --largura-maxima: 1220px;
+            --cor-superficie-cartao: #ffffff;
+            --cor-superficie-suave: #eef2ff;
+            --cor-primaria: #163b8c;
+            --cor-destaque-vinho: #7e1946;
+            --cor-texto-principal: #0f172a;
             --cor-texto-secundario: #475569;
-            --cor-borda: #E2E8F0;
-            --cor-gradiente-plus: linear-gradient(145deg, #2B1448 0%, #6B1546 58%, #8F1D54 100%);
-            --sombra-cartao: 0 2px 10px rgb(15 23 42 / 5%);
+            --cor-borda: #e2e8f0;
+            --cor-gradiente-plus: linear-gradient(90deg, #0f2c76, #760f3d);
+            --sombra-cartao: 0 2px 10px rgba(15, 23, 42, 0.05);
             --raio-pilula: 999px;
-            background-color: #F7F8FC;
-            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-            padding: 3.5rem 0;
+            background-color: #ffffff;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--cor-texto-principal);
         }
         html[data-theme="dark"] .pagina-inicial .area-planos-index {
             --cor-superficie-cartao: #111827;
-            --cor-superficie-suave: #1E293B;
-            --cor-primaria: #3B82F6;
-            --cor-destaque-vinho: #F472B6;
-            --cor-texto-principal: #F8FAFC;
-            --cor-texto-secundario: #CBD5E1;
-            --cor-borda: #1F2937;
-            --cor-gradiente-plus: linear-gradient(145deg, #1D2659 0%, #681856 58%, #9D175B 100%);
-            --sombra-cartao: 0 4px 16px rgb(0 0 0 / 35%);
-            background-color: var(--fundo-escuro, #161D2A);
+            --cor-superficie-suave: #1e293b;
+            --cor-primaria: #3b82f6;
+            --cor-destaque-vinho: #be185d;
+            --cor-texto-principal: #f8fafc;
+            --cor-texto-secundario: #cbd5e1;
+            --cor-borda: #1f2937;
+            --cor-gradiente-plus: linear-gradient(90deg, #558bef, #ef59a0);
+            --sombra-cartao: 0 4px 16px rgba(0, 0, 0, 0.35);
+            background-color: #090d16;
         }
-        .pagina-inicial #planos.secao-planos {
-            scroll-margin-top: 5rem;
-            max-width: 1220px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: 1.05fr 1fr 1fr;
-            align-items: stretch;
-            gap: 1.5rem;
-        }
-        .pagina-inicial #planos .introducao-planos {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .pagina-inicial #planos .etiqueta-planos {
-            font-size: .72rem;
-            font-weight: 800;
-            letter-spacing: .08em;
-            color: var(--cor-destaque-vinho);
-            margin-bottom: .5rem;
-        }
+        /* Título idêntico ao catálogo; copiado do bloco de tipografia de origem. */
         .pagina-inicial #planos .titulo-planos {
-            font-size: 1.65rem;
-            font-weight: 800;
-            line-height: 1.2;
-            color: var(--cor-primaria);
-            margin-bottom: .75rem;
+            font-family: 'Montagu Slab', Georgia, serif;
         }
-        html[data-theme="dark"] .pagina-inicial #planos .titulo-planos {
-            color: #F8FAFC;
-        }
-        .pagina-inicial #planos .descricao-planos {
-            font-size: .9rem;
-            color: var(--cor-texto-secundario);
-        }
-        .pagina-inicial #planos .cartao-plano {
-            border-radius: 16px;
-            padding: 1.6rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.25rem;
-        }
-        .pagina-inicial #planos .plano-essencial {
-            background-color: var(--cor-superficie-cartao);
-            border: 1px solid var(--cor-borda);
-            box-shadow: var(--sombra-cartao);
-            color: var(--cor-texto-principal);
-        }
-        .pagina-inicial #planos .plano-plus {
-            background: var(--cor-gradiente-plus);
-            color: #FFFFFF;
-            box-shadow: 0 14px 30px rgb(107 21 70 / 25%);
-        }
-        .pagina-inicial #planos .topo-nome-plus {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: .5rem;
-        }
-        .pagina-inicial #planos .nome-plano {
-            font-size: .95rem;
-            font-weight: 700;
-        }
-        .pagina-inicial #planos .selo-recomendado {
-            font-size: .68rem;
-            font-weight: 700;
-            background-color: rgb(255 255 255 / 18%);
-            padding: .2rem .6rem;
-            border-radius: var(--raio-pilula);
-        }
-        .pagina-inicial #planos .preco-plano {
-            font-size: 1.85rem;
-            font-weight: 800;
-            margin: .4rem 0 .2rem;
-        }
-        .pagina-inicial #planos .preco-plano small {
-            font-size: .85rem;
-            font-weight: 500;
-            opacity: .85;
-        }
-        .pagina-inicial #planos .resumo-plano {
-            font-size: .82rem;
-            opacity: .85;
-        }
-        .pagina-inicial #planos .beneficios-plano {
-            display: flex;
-            flex-direction: column;
-            gap: .6rem;
-            font-size: .83rem;
-        }
-        .pagina-inicial #planos .plano-essencial .beneficios-plano {
-            color: var(--cor-texto-secundario);
-        }
-        .pagina-inicial #planos :is(.botao-plano-essencial, .botao-plano-plus) {
-            display: block;
-            text-align: center;
-            padding: .72rem 1rem;
-            border-radius: 10px;
-            font-size: .85rem;
-            font-weight: 700;
-            transition: transform .15s ease, opacity .2s ease;
-        }
-        .pagina-inicial #planos .botao-plano-essencial {
-            border: 1px solid var(--cor-borda);
-            background-color: var(--cor-superficie-suave);
-            color: var(--cor-texto-principal);
-        }
-        .pagina-inicial #planos .botao-plano-plus {
-            background-color: #FFFFFF;
-            color: #5A1236;
-        }
-        .pagina-inicial #planos :is(.botao-plano-essencial, .botao-plano-plus):hover {
-            opacity: .92;
-            transform: translateY(-1px);
-        }
-        .pagina-inicial #planos :is(.botao-plano-essencial, .botao-plano-plus):focus-visible {
-            outline: 2px solid #60A5FA;
-            outline-offset: 3px;
-        }
-        @media (max-width: 1024px) {
-            .pagina-inicial #planos.secao-planos { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            .pagina-inicial #planos.secao-planos { scroll-margin-top: 9rem; }
-        }
+        /* Não interfere no cabeçalho fixo da index ao navegar pela âncora. */
+        .pagina-inicial #planos { scroll-margin-top: 5rem; }
+
+        /* Regras do catálogo copiadas; apenas medidas rem convertidas para px porque
+           o catálogo tem 1rem=16px e o Tailwind da index utiliza 1rem=18px. */
+/*  SEÇÃO DE PLANOS E ASSINATURA */
+.secao-planos {
+  max-width: var(--largura-maxima);
+  margin: 56px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.introducao-planos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.etiqueta-planos {
+  font-size: 11.52px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cor-destaque-vinho);
+  margin-bottom: 8px;
+}
+
+body:has(#alternar-tema:checked) .etiqueta-planos {
+  color: #f472b6;
+}
+
+.titulo-planos {
+  font-size: 26.4px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--cor-primaria);
+  margin-bottom: 12px;
+}
+
+body:has(#alternar-tema:checked) .titulo-planos {
+  color: #f8fafc;
+}
+
+.descricao-planos {
+  font-size: 14.4px;
+  color: var(--cor-texto-secundario);
+}
+
+.cartao-plano {
+  border-radius: 16px;
+  padding: 25.6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.plano-essencial {
+  background-color: var(--cor-superficie-cartao);
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-cartao);
+}
+
+.plano-plus {
+  background: var(--cor-gradiente-plus);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(107, 21, 70, 0.25);
+}
+
+.topo-nome-plus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nome-plano {
+  font-size: 15.2px;
+  font-weight: 700;
+}
+
+.selo-recomendado {
+  font-size: 10.88px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 3.2px 9.6px;
+  border-radius: var(--raio-pilula);
+}
+
+.preco-plano {
+  font-size: 29.6px;
+  font-weight: 800;
+  margin: 6.4px 0 3.2px;
+}
+
+.preco-plano small {
+  font-size: 13.6px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.resumo-plano {
+  font-size: 13.12px;
+  opacity: 0.85;
+}
+
+.beneficios-plano {
+  display: flex;
+  flex-direction: column;
+  gap: 9.6px;
+  font-size: 13.28px;
+}
+
+.plano-essencial .beneficios-plano {
+  color: var(--cor-texto-secundario);
+}
+
+.botao-plano-essencial,
+.botao-plano-plus {
+  display: block;
+  text-align: center;
+  padding: 11.52px 16px;
+  border-radius: 10px;
+  font-size: 13.6px;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.botao-plano-essencial {
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie-suave);
+  color: var(--cor-texto-principal);
+}
+
+.botao-plano-plus {
+  background-color: #ffffff;
+  color: #5a1236;
+}
+
+.botao-plano-essencial:hover,
+.botao-plano-plus:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+        /* Mesmo breakpoint do catálogo, sem importar estilos globais. */
+@media (max-width: 1024px) {
+  .secao-planos {
+    grid-template-columns: 1fr;
+  }
+}
     </style>
 
 </head>
@@ -489,52 +534,58 @@
 
         <!-- ===================== PLANOS DO CATÁLOGO ===================== -->
         <div class="area-planos-index">
-            <section id="planos" class="secao-planos" aria-labelledby="titulo-planos">
-                <article class="introducao-planos">
-                    <p class="etiqueta-planos">MENTORIA DO SEU JEITO</p>
-                    <h2 id="titulo-planos" class="titulo-planos">Uma boa conversa. Toda semana.</h2>
-                    <p class="descricao-planos">
-                        Comece gratuitamente pagando apenas pelas sessões avulsas que agendar, ou assine o Plus para manter constância semanal com economia.
-                    </p>
-                </article>
+    <section id="planos" class="secao-planos" aria-labelledby="titulo-planos">
+      <article class="introducao-planos">
+        <p class="etiqueta-planos">MENTORIA DO SEU JEITO</p>
+        <h2 id="titulo-planos" class="titulo-planos">Uma boa conversa. Toda semana.</h2>
+        <p class="descricao-planos">
+          Comece gratuitamente pagando apenas pelas sessões avulsas que agendar, ou assine o Plus para manter constância semanal com economia.
+        </p>
+      </article>
 
-                <!-- Plano Essencial: texto preservado do catálogo. -->
-                <article class="cartao-plano plano-essencial">
-                    <header class="cabecalho-plano">
-                        <p class="nome-plano">Essencial</p>
-                        <p class="preco-plano">Grátis</p>
-                        <p class="resumo-plano">Pague apenas pelas sessões avulsas</p>
-                    </header>
-                    <ul class="beneficios-plano">
-                        <li>✓ Acesso completo ao catálogo de mentores</li>
-                        <li>✓ Agendamento flexível de 30, 45 ou 60 min</li>
-                        <li>✓ Histórico de sessões e anotações</li>
-                    </ul>
-                    <footer class="rodape-plano">
-                        <a href="catalogo-de-mentores.html#secao-mentores" class="botao-plano-essencial">Usar plano atual</a>
-                    </footer>
-                </article>
+      <!-- Cartão Plano Essencial -->
+      <article class="cartao-plano plano-essencial">
+        <header class="cabecalho-plano">
+          <p class="nome-plano">Essencial</p>
+          <p class="preco-plano">Grátis</p>
+          <p class="resumo-plano">Pague apenas pelas sessões avulsas</p>
+        </header>
 
-                <!-- Plano Plus: texto preservado do catálogo. -->
-                <article class="cartao-plano plano-plus">
-                    <header class="cabecalho-plano">
-                        <p class="topo-nome-plus">
-                            <span class="nome-plano">Plus</span>
-                            <span class="selo-recomendado">Mais escolhido</span>
-                        </p>
-                        <p class="preco-plano">R$ 59 <small>/ mês</small></p>
-                        <p class="resumo-plano">1 mentoria de 60 minutos no mês</p>
-                    </header>
-                    <ul class="beneficios-plano">
-                        <li>✓ 4 mentorias de 30 minutos por mês</li>
-                        <li>✓ Acesso a mentores de todas as áreas</li>
-                        <li>✓ Remarcação gratuita com até 6h de antecedência</li>
-                    </ul>
-                    <footer class="rodape-plano">
-                        <a href="catalogo-de-mentores.html#planos" class="botao-plano-plus">Conhecer o Plus</a>
-                    </footer>
-                </article>
-            </section>
+        <ul class="beneficios-plano">
+          <li>✓ Acesso completo ao catálogo de mentores</li>
+          <li>✓ Agendamento flexível de 30, 45 ou 60 min</li>
+          <li>✓ Histórico de sessões e anotações</li>
+        </ul>
+
+        <footer class="rodape-plano">
+          <a href="catalogo-de-mentores.html#secao-mentores" class="botao-plano-essencial">Usar plano atual</a>
+        </footer>
+      </article>
+
+      <!-- Cartão Plano Plus em destaque -->
+      <article class="cartao-plano plano-plus">
+        <header class="cabecalho-plano">
+          <p class="topo-nome-plus">
+            <span class="nome-plano">Plus</span>
+            <span class="selo-recomendado">Mais escolhido</span>
+          </p>
+          <p class="preco-plano">R$ 59 <small>/ mês</small></p>
+          <p class="resumo-plano">1 mentoria de 60 minutos no mês</p>
+        </header>
+
+        <ul class="beneficios-plano">
+          <li>✓ 1 mentoria de 60 minutos avulsa no mês.</li>
+          <li>✓ 4 mentorias de 30 minutos por mês</li>
+          <li>✓ Remarcação gratuita com até 6 horas de antecedência</li>
+          <li>✓ Acesso antecipado às agendas (48h antes de todo mundo)</li>
+          <li>✓ Prioridade máxima na fila de espera de mentores lotados</li>
+        </ul>
+
+        <footer class="rodape-plano">
+          <a href="catalogo-de-mentores.html#planos" class="botao-plano-plus">Conhecer o Plus</a>
+        </footer>
+      </article>
+    </section>
         </div>
 
         <!-- ===================== CHAMADA PARA PARTICIPAR ===================== -->
@@ -565,7 +616,6 @@
       </section>
     </footer>
     <script>
-        // O checkbox da navbar já existe; só acrescentamos persistência.
         document.getElementById('alternar-tema').addEventListener('change', function () {
             const tema = this.checked ? 'dark' : 'light';
             document.documentElement.dataset.theme = tema;
