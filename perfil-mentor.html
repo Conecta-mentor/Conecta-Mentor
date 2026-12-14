@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil | Conecta Mentor</title>
+  <script src="js/tema-escuro.js"></script>
+  <link rel="icon" type="image/png" href="assets/imagens/logo-icone-colorido.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/componentes/cabecalho.css">
+  <link rel="stylesheet" href="css/componentes/rodape.css">
+  <link rel="stylesheet" href="css/perfil-aluno.css">
+</head>
+<body class="perfil-aluno">
+  <input type="checkbox" id="alternar-tema" class="controle-tema-oculto" aria-label="Alternar entre tema claro e tema escuro">
+  <script>document.getElementById("alternar-tema").checked = document.documentElement.dataset.theme === "dark";</script>
+  <header class="cabecalho-principal">
+    <nav class="barra-navegacao" aria-label="Navegação principal">
+      <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+      <ul class="lista-links-navegacao">
+        <li><a href="catalogo-de-mentores.html">Encontrar mentores</a></li>
+        <li><a href="index.html#como-comecar">Como funciona</a></li>
+        <li><a href="index.html#planos">Planos</a></li>
+        <li><a href="Cadastro.html?perfil=mentor">Seja mentor</a></li>
+      </ul>
+      <div class="acoes-cabecalho">
+        <label for="alternar-tema" class="botao-tema"><i class="fa-solid fa-sun icone-sol" aria-hidden="true"></i><i class="fa-solid fa-moon icone-lua" aria-hidden="true"></i><span class="rotulo-tema">Tema</span></label>
+        <a href="#mentorias-agendadas" class="botao-cabecalho-secundario">Minhas mentorias</a>
+        <a href="#perfil-aluno" class="botao-cabecalho-primario">Minha conta ▾</a>
+      </div>
+    </nav>
+  </header>
+
+  <div id="alerta-perfil" class="alerta-perfil" role="status" aria-live="polite" hidden>
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span>Dados do perfil alterados com sucesso!</span>
+  </div>
+
+  <main id="perfil-aluno" class="conteudo-perfil-aluno">
+    <section class="cabeca-perfil" aria-labelledby="titulo-perfil">
+      <div class="avatar-aluno" aria-label="Foto do perfil ainda não adicionada">Foto</div>
+      <div>
+        <p class="sobretitulo-perfil">Meu perfil</p>
+        <h1 id="titulo-perfil">Camila Martins</h1>
+        <p>Edite suas informações do seu perfil</p>
+      </div>
+    </section>
+
+    <nav class="navegacao-perfil" aria-label="Seções do perfil">
+      <a class="aba-perfil" href="#informacoes-pessoais">Informações pessoais</a>
+      <a class="aba-perfil" href="#minha-agenda">Minha agenda</a>
+    </nav>
+
+    <section id="informacoes-pessoais" class="secao-perfil" aria-labelledby="titulo-informacoes">
+      <h2 id="titulo-informacoes">Informações pessoais</h2>
+      <form id="formulario-perfil" class="cartao-edicao">
+        <fieldset>
+          <legend>Temas de mentoria</legend>
+          <div class="lista-chips" aria-label="Áreas de interesse">
+            <label><input type="checkbox" name="interesse" value="carreira" checked><span>Carreira</span></label>
+            <label><input type="checkbox" name="interesse" value="tecnologia"><span>Tecnologia</span></label>
+            <label><input type="checkbox" name="interesse" value="negocios"><span>Negócios</span></label>
+            <label><input type="checkbox" name="interesse" value="design"><span>Design</span></label>
+            <label><input type="checkbox" name="interesse" value="primeiro-emprego"><span>Primeiro emprego</span></label>
+            <label><input type="checkbox" name="interesse" value="transicao"><span>Transição de área</span></label>
+          </div>
+        </fieldset>
+
+        <label class="campo-formulario" for="linkedin"><span>LinkedIn</span><input id="linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/seu-perfil"></label>
+
+        <div>
+          <label for="disponibilidade" class="mb-1 block text-sm font-titulo">Disponibilidade</label>
+          <select id="disponibilidade" name="disponibilidade" required
+            class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro">
+            <option value="" disabled selected>Selecione</option>
+            <option value="ate-2">Até 2 horas por semana</option>
+            <option value="2-4">2 a 4 horas por semana</option>
+            <option value="4-8">4 a 8 horas por semana</option>
+            <option value="mais-8">Mais de 8 horas por semana</option>
+          </select>
+        </div>
+
+                <div>
+          <label for="tempo-mentoria" class="mb-1 block text-sm font-titulo">Tempo de mentoria</label>
+          <select id="tempo-mentoria" name="tempo-mentoria" required
+            class="h-11 w-full rounded-xl border border-azul-medio dark:--borda-tema-escuro dark:--fundo-escuro bg-white px-3 text-xs font-bold text-azul-escuro dark:--titulo-azul-tema-escuro required:invalid:text-neutral-400 focus-visible:outline-2 focus-visible:outline-azul-escuro">
+            <option value="" disabled selected>Selecione</option>
+            <option value="30-m">30 minutos</option>
+            <option value="45-m">45 minutos</option>
+            <option value="1-h">1 hora</option>
+          </select>
+        </div>
+
+        <label class="campo-formulario" for="objetivo"><span>Mini Bio</span><textarea id="objetivo" name="objetivo" rows="4" placeholder="Ex.: Conseguir meu primeiro emprego"></textarea></label>
+        <div class="acoes-formulario"><button type="reset" class="botao-descartar">Descartar</button><button type="submit" class="botao-confirmar">Confirmar</button></div>
+      </form>
+    </section>
+
+    <section id="#minha-agenda" class="secao-perfil" aria-labelledby="titulo-agendadas">
+      <h2 id="titulo-agendadas">Minha agenda</h2>
+      <article class="cartao-agendamento">
+        <time class="bloco-data" datetime="2026-12-18T14:00"><strong>18</strong><span>Dez</span><small>2026</small></time>
+        <div class="detalhes-agendamento"><h3>Mentoria da Mariana Alves</h3><p><i class="fa-regular fa-user" aria-hidden="true"></i>Estudante universitária<span><i class="fa-regular fa-clock" aria-hidden="true"></i> 14:00 – 14:30</span></p><ul><li>Carreira</li><li>Online</li><li>30 min</li></ul></div>
+        <a href="perfis-mentores/mariana-alves.html" class="link-agendamento">Ver perfil do mentorado</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape-principal">
+    <section class="conteudo-rodape" aria-label="Informações institucionais">
+      <a href="index.html" class="marca-logo" aria-label="Página inicial do Conecta Mentor"><img src="assets/imagens/Logo branca.png" alt="Conecta Mentor"></a>
+      <ul class="links-rodape"><li><a href="#termos">Termos de uso</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#ajuda">Central de ajuda</a></li></ul>
+      <p class="direitos-autorais">© 2026 Conecta Mentor. Todos os direitos reservados.</p>
+    </section>
+  </footer>
+
+  <script>
+    function mostrarAlerta() {
+      const alerta = document.getElementById('alerta-perfil');
+      alerta.hidden = false;
+      requestAnimationFrame(() => alerta.classList.add('visivel'));
+      window.clearTimeout(mostrarAlerta.tempo);
+      mostrarAlerta.tempo = window.setTimeout(() => {
+        alerta.classList.remove('visivel');
+        window.setTimeout(() => { alerta.hidden = true; }, 250);
+      }, 4000);
+    }
+
+    document.getElementById('formulario-perfil').addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      mostrarAlerta();
+    });
+  </script>
+</body>
+</html>
